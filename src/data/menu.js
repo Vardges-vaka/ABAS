@@ -1,13 +1,14 @@
 // Menu data for Al Bait Al Soory.
 // Prices in AED, taken from the restaurant's Careem (Al Barsha South)
 // listing. Prices may vary by platform and over time.
+// Dish copy in English, Arabic, Russian and Hindi.
 
 export const categories = [
-  { id: 'grills', en: 'Grills', ar: 'المشويات' },
-  { id: 'sandwiches', en: 'Sandwiches', ar: 'السندويشات' },
-  { id: 'mezze', en: 'Mezze & Salads', ar: 'المقبلات والسلطات' },
-  { id: 'sweets', en: 'Sweets & Juices', ar: 'الحلويات والعصائر' },
-  { id: 'family', en: 'Family', ar: 'وجبات عائلية' },
+  { id: 'grills', en: 'Grills', ar: 'المشويات', ru: 'Гриль', hi: 'ग्रिल' },
+  { id: 'sandwiches', en: 'Sandwiches', ar: 'السندويشات', ru: 'Сэндвичи', hi: 'सैंडविच' },
+  { id: 'mezze', en: 'Mezze & Salads', ar: 'المقبلات والسلطات', ru: 'Мезе и салаты', hi: 'मेज़े और सलाद' },
+  { id: 'sweets', en: 'Sweets & Juices', ar: 'الحلويات والعصائر', ru: 'Сладости и соки', hi: 'मिठाई और जूस' },
+  { id: 'family', en: 'Family', ar: 'وجبات عائلية', ru: 'Семейные блюда', hi: 'फैमिली' },
 ];
 
 export const menuItems = [
@@ -17,132 +18,92 @@ export const menuItems = [
     category: 'grills',
     price: 88,
     tag: 'signature',
-    en: {
-      name: 'Mixed Grill Plate',
-      desc: 'Kebab, shish tawook and meat tikka skewers with arayes, hummus, garlic cream, fries and bread.',
-    },
-    ar: {
-      name: 'صحن مشاوي مشكل',
-      desc: 'أسياخ كباب وشيش طاووق وتكة لحم مع عرايس وحمص وكريمة ثوم وبطاطس وخبز.',
-    },
+    en: { name: 'Mixed Grill Plate', desc: 'Kebab, shish tawook and meat tikka skewers with arayes, hummus, garlic cream, fries and bread.' },
+    ar: { name: 'صحن مشاوي مشكل', desc: 'أسياخ كباب وشيش طاووق وتكة لحم مع عرايس وحمص وكريمة ثوم وبطاطس وخبز.' },
+    ru: { name: 'Ассорти гриль', desc: 'Шашлычки кебаб, шиш-таук и мясная тикка с араесом, хумусом, чесночным кремом, картофелем фри и хлебом.' },
+    hi: { name: 'मिक्स्ड ग्रिल प्लेट', desc: 'कबाब, शिश ताऊक और मीट टिक्का की सीखें, साथ में अरायस, हम्मस, गार्लिक क्रीम, फ्राइज़ और ब्रेड।' },
   },
   {
     id: 'meat-grill-plate',
     category: 'grills',
     price: 95,
-    en: {
-      name: 'Meat Grill Plate',
-      desc: 'Two kebab skewers and a tikka skewer with arayes, onions, tomatoes, hummus and garlic cream.',
-    },
-    ar: {
-      name: 'صحن مشاوي لحم',
-      desc: 'سيخا كباب وسيخ تكة مع عرايس وبصل وطماطم وحمص وكريمة ثوم.',
-    },
+    en: { name: 'Meat Grill Plate', desc: 'Two kebab skewers and a tikka skewer with arayes, onions, tomatoes, hummus and garlic cream.' },
+    ar: { name: 'صحن مشاوي لحم', desc: 'سيخا كباب وسيخ تكة مع عرايس وبصل وطماطم وحمص وكريمة ثوم.' },
+    ru: { name: 'Мясной гриль', desc: 'Два шампура кебаба и шампур тикки с араесом, луком, томатами, хумусом и чесночным кремом.' },
+    hi: { name: 'मीट ग्रिल प्लेट', desc: 'दो कबाब सीखें और एक टिक्का सीख, साथ में अरायस, प्याज़, टमाटर, हम्मस और गार्लिक क्रीम।' },
   },
   {
     id: 'al-bait-syria-grills',
     category: 'grills',
     price: 115,
     tag: 'signature',
-    en: {
-      name: 'Al Bait Syria Grills Plate',
-      desc: 'The house showcase: kebab, tikka, shish tawook, a lamb chop and arayes with all the trimmings.',
-    },
-    ar: {
-      name: 'صحن مشاوي البيت السوري',
-      desc: 'تشكيلة الدار: كباب وتكة وشيش طاووق وريشة غنم وعرايس مع كامل المقبلات.',
-    },
+    en: { name: 'Al Bait Syria Grills Plate', desc: 'The house showcase: kebab, tikka, shish tawook, a lamb chop and arayes with all the trimmings.' },
+    ar: { name: 'صحن مشاوي البيت السوري', desc: 'تشكيلة الدار: كباب وتكة وشيش طاووق وريشة غنم وعرايس مع كامل المقبلات.' },
+    ru: { name: 'Гриль «Аль Байт Сирия»', desc: 'Фирменное ассорти дома: кебаб, тикка, шиш-таук, баранья корейка и араес со всеми гарнирами.' },
+    hi: { name: 'अल बैत सीरिया ग्रिल प्लेट', desc: 'घर की खास पेशकश: कबाब, टिक्का, शिश ताऊक, लैम्ब चॉप और अरायस, सभी साथ की चीज़ों के साथ।' },
   },
   {
     id: 'meat-kebab-plate',
     category: 'grills',
     price: 82,
-    en: {
-      name: 'Meat Kebab Plate',
-      desc: 'Three charcoal-kissed meat kebab skewers with hummus, garlic cream, fries and bread.',
-    },
-    ar: {
-      name: 'صحن كباب لحم',
-      desc: 'ثلاثة أسياخ كباب لحم على الفحم مع حمص وكريمة ثوم وبطاطس وخبز.',
-    },
+    en: { name: 'Meat Kebab Plate', desc: 'Three charcoal-kissed meat kebab skewers with hummus, garlic cream, fries and bread.' },
+    ar: { name: 'صحن كباب لحم', desc: 'ثلاثة أسياخ كباب لحم على الفحم مع حمص وكريمة ثوم وبطاطس وخبز.' },
+    ru: { name: 'Мясной кебаб', desc: 'Три шампура мясного кебаба на углях с хумусом, чесночным кремом, картофелем фри и хлебом.' },
+    hi: { name: 'मीट कबाब प्लेट', desc: 'चारकोल पर सिकी तीन मीट कबाब सीखें, साथ में हम्मस, गार्लिक क्रीम, फ्राइज़ और ब्रेड।' },
   },
   {
     id: 'shish-tawook-plate',
     category: 'grills',
     price: 80,
-    en: {
-      name: 'Shish Tawook Plate',
-      desc: 'Marinated chicken cubes grilled over charcoal, served with garlic cream, fries and pickles.',
-    },
-    ar: {
-      name: 'صحن شيش طاووق',
-      desc: 'مكعبات دجاج متبلة مشوية على الفحم، تقدم مع كريمة الثوم والبطاطس والمخلل.',
-    },
+    en: { name: 'Shish Tawook Plate', desc: 'Marinated chicken cubes grilled over charcoal, served with garlic cream, fries and pickles.' },
+    ar: { name: 'صحن شيش طاووق', desc: 'مكعبات دجاج متبلة مشوية على الفحم، تقدم مع كريمة الثوم والبطاطس والمخلل.' },
+    ru: { name: 'Шиш-таук', desc: 'Маринованные кусочки курицы на углях, подаются с чесночным кремом, картофелем фри и соленьями.' },
+    hi: { name: 'शिश ताऊक प्लेट', desc: 'चारकोल पर ग्रिल किए मैरिनेटेड चिकन के टुकड़े, गार्लिक क्रीम, फ्राइज़ और अचार के साथ।' },
   },
   {
     id: 'khashkhash-kebab',
     category: 'grills',
     price: 90,
-    en: {
-      name: 'Khashkhash Kebab',
-      desc: 'Double meat kebab over our special spiced khashkhash tomato sauce, with hummus and fries.',
-    },
-    ar: {
-      name: 'كباب خشخاش',
-      desc: 'كباب لحم مضاعف فوق صلصة الخشخاش الحارة الخاصة، مع حمص وبطاطس.',
-    },
+    en: { name: 'Khashkhash Kebab', desc: 'Double meat kebab over our special spiced khashkhash tomato sauce, with hummus and fries.' },
+    ar: { name: 'كباب خشخاش', desc: 'كباب لحم مضاعف فوق صلصة الخشخاش الحارة الخاصة، مع حمص وبطاطس.' },
+    ru: { name: 'Кебаб хашхаш', desc: 'Двойной мясной кебаб на фирменном пряном томатном соусе хашхаш, с хумусом и картофелем фри.' },
+    hi: { name: 'खशखश कबाब', desc: 'हमारी खास मसालेदार खशखश टमाटर सॉस पर डबल मीट कबाब, हम्मस और फ्राइज़ के साथ।' },
   },
   {
     id: 'arayes-plate',
     category: 'grills',
     price: 77,
-    en: {
-      name: 'Arayes Plate',
-      desc: 'Eight crisp triangles of spiced minced meat in toasted bread, with hummus and garlic cream.',
-    },
-    ar: {
-      name: 'صحن عرايس',
-      desc: 'ثماني قطع عرايس لحم مثلثة مقرمشة، تقدم مع الحمص وكريمة الثوم.',
-    },
+    en: { name: 'Arayes Plate', desc: 'Eight crisp triangles of spiced minced meat in toasted bread, with hummus and garlic cream.' },
+    ar: { name: 'صحن عرايس', desc: 'ثماني قطع عرايس لحم مثلثة مقرمشة، تقدم مع الحمص وكريمة الثوم.' },
+    ru: { name: 'Араес', desc: 'Восемь хрустящих треугольников с пряным фаршем в поджаренном хлебе, с хумусом и чесночным кремом.' },
+    hi: { name: 'अरायस प्लेट', desc: 'टोस्टेड ब्रेड में मसालेदार कीमे के आठ कुरकुरे त्रिकोण, हम्मस और गार्लिक क्रीम के साथ।' },
   },
   {
     id: 'toshka-arayes',
     category: 'grills',
     price: 80,
-    en: {
-      name: 'Toshka Arayes',
-      desc: 'Arayes topped with melted mozzarella — the cheesy upgrade, with hummus and fries.',
-    },
-    ar: {
-      name: 'عرايس توشكا',
-      desc: 'عرايس مغطاة بجبنة الموزاريلا الذائبة، تقدم مع الحمص والبطاطس.',
-    },
+    en: { name: 'Toshka Arayes', desc: 'Arayes topped with melted mozzarella, the cheesy upgrade, with hummus and fries.' },
+    ar: { name: 'عرايس توشكا', desc: 'عرايس مغطاة بجبنة الموزاريلا الذائبة، تقدم مع الحمص والبطاطس.' },
+    ru: { name: 'Араес тошка', desc: 'Араес под расплавленной моцареллой, сырная версия, с хумусом и картофелем фри.' },
+    hi: { name: 'तोशका अरायस', desc: 'पिघले मोज़ेरेला के साथ अरायस, चीज़ी अंदाज़ में, हम्मस और फ्राइज़ के साथ।' },
   },
   {
     id: 'lamb-chops',
     category: 'grills',
     price: 118,
-    en: {
-      name: 'Lamb Chops',
-      desc: 'Four tender lamb chops from the charcoal grill, with hummus, garlic cream and fries.',
-    },
-    ar: {
-      name: 'ريش غنم',
-      desc: 'أربع قطع ريش غنم طرية من على الفحم، مع حمص وكريمة ثوم وبطاطس.',
-    },
+    en: { name: 'Lamb Chops', desc: 'Four tender lamb chops from the charcoal grill, with hummus, garlic cream and fries.' },
+    ar: { name: 'ريش غنم', desc: 'أربع قطع ريش غنم طرية من على الفحم، مع حمص وكريمة ثوم وبطاطس.' },
+    ru: { name: 'Баранья корейка', desc: 'Четыре нежные бараньи корейки с угольного гриля, с хумусом, чесночным кремом и картофелем фри.' },
+    hi: { name: 'लैम्ब चॉप्स', desc: 'चारकोल ग्रिल से चार नरम लैम्ब चॉप्स, हम्मस, गार्लिक क्रीम और फ्राइज़ के साथ।' },
   },
   {
     id: 'boneless-charcoal-chicken',
     category: 'grills',
     price: 78,
-    en: {
-      name: 'Boneless Charcoal Chicken',
-      desc: 'Flame-grilled boneless chicken with hummus, garlic cream, fries, pickles and bread.',
-    },
-    ar: {
-      name: 'دجاج مسحب على الفحم',
-      desc: 'دجاج مسحب مشوي على اللهب مع حمص وكريمة ثوم وبطاطس ومخلل وخبز.',
-    },
+    en: { name: 'Boneless Charcoal Chicken', desc: 'Flame-grilled boneless chicken with hummus, garlic cream, fries, pickles and bread.' },
+    ar: { name: 'دجاج مسحب على الفحم', desc: 'دجاج مسحب مشوي على اللهب مع حمص وكريمة ثوم وبطاطس ومخلل وخبز.' },
+    ru: { name: 'Курица без костей на углях', desc: 'Курица без костей на открытом огне с хумусом, чесночным кремом, картофелем фри, соленьями и хлебом.' },
+    hi: { name: 'बोनलेस चारकोल चिकन', desc: 'आग पर ग्रिल किया बोनलेस चिकन, हम्मस, गार्लिक क्रीम, फ्राइज़, अचार और ब्रेड के साथ।' },
   },
 
   // ---- Sandwiches ----
@@ -150,175 +111,123 @@ export const menuItems = [
     id: 'tikka-meat-sandwich',
     category: 'sandwiches',
     price: 35,
-    en: {
-      name: 'Tikka Meat Sandwich',
-      desc: 'Charcoal tikka wrapped in Lebanese bread with tomato, parsley, pickles, fries and hummus.',
-    },
-    ar: {
-      name: 'سندويش تكة لحم',
-      desc: 'تكة لحم على الفحم في خبز لبناني مع طماطم وبقدونس ومخلل وبطاطس وحمص.',
-    },
+    en: { name: 'Tikka Meat Sandwich', desc: 'Charcoal tikka wrapped in Lebanese bread with tomato, parsley, pickles, fries and hummus.' },
+    ar: { name: 'سندويش تكة لحم', desc: 'تكة لحم على الفحم في خبز لبناني مع طماطم وبقدونس ومخلل وبطاطس وحمص.' },
+    ru: { name: 'Сэндвич с мясной тиккой', desc: 'Тикка на углях в ливанском хлебе с томатом, петрушкой, соленьями, картофелем фри и хумусом.' },
+    hi: { name: 'टिक्का मीट सैंडविच', desc: 'लेबनानी ब्रेड में चारकोल टिक्का, टमाटर, अजमोद, अचार, फ्राइज़ और हम्मस के साथ।' },
   },
   {
     id: 'meat-kebab-sandwich',
     category: 'sandwiches',
     price: 30,
-    en: {
-      name: 'Meat Kebab Sandwich',
-      desc: 'Beef kebab in Lebanese bread with hummus, parsley, pickles, tomato and fries.',
-    },
-    ar: {
-      name: 'سندويش كباب لحم',
-      desc: 'كباب لحم بقري في خبز لبناني مع حمص وبقدونس ومخلل وطماطم وبطاطس.',
-    },
+    en: { name: 'Meat Kebab Sandwich', desc: 'Beef kebab in Lebanese bread with hummus, parsley, pickles, tomato and fries.' },
+    ar: { name: 'سندويش كباب لحم', desc: 'كباب لحم بقري في خبز لبناني مع حمص وبقدونس ومخلل وطماطم وبطاطس.' },
+    ru: { name: 'Сэндвич с мясным кебабом', desc: 'Говяжий кебаб в ливанском хлебе с хумусом, петрушкой, соленьями, томатом и картофелем фри.' },
+    hi: { name: 'मीट कबाब सैंडविच', desc: 'लेबनानी ब्रेड में बीफ़ कबाब, हम्मस, अजमोद, अचार, टमाटर और फ्राइज़ के साथ।' },
   },
   {
     id: 'shish-tawook-sandwich',
     category: 'sandwiches',
     price: 30,
-    en: {
-      name: 'Shish Tawook Sandwich',
-      desc: 'Grilled tawook with garlic cream, fries and pickles, wrapped and toasted.',
-    },
-    ar: {
-      name: 'سندويش شيش طاووق',
-      desc: 'شيش طاووق مشوي مع كريمة الثوم والبطاطس والمخلل، ملفوف ومحمص.',
-    },
+    en: { name: 'Shish Tawook Sandwich', desc: 'Grilled tawook with garlic cream, fries and pickles, wrapped and toasted.' },
+    ar: { name: 'سندويش شيش طاووق', desc: 'شيش طاووق مشوي مع كريمة الثوم والبطاطس والمخلل، ملفوف ومحمص.' },
+    ru: { name: 'Сэндвич шиш-таук', desc: 'Гриль-таук с чесночным кремом, картофелем фри и соленьями, завёрнут и поджарен.' },
+    hi: { name: 'शिश ताऊक सैंडविच', desc: 'ग्रिल किया ताऊक गार्लिक क्रीम, फ्राइज़ और अचार के साथ, लपेटकर टोस्ट किया हुआ।' },
   },
 
-  // ---- Mezze & Salads ----
+  // ---- Mezze and Salads ----
   {
     id: 'arabic-salad',
     category: 'mezze',
     price: 29,
-    en: {
-      name: 'Arabic Salad',
-      desc: 'Finely chopped tomato, cucumber and herbs with a tangy lemon dressing.',
-    },
-    ar: {
-      name: 'سلطة عربية',
-      desc: 'طماطم وخيار وأعشاب مفرومة ناعماً مع صلصة الليمون المنعشة.',
-    },
+    en: { name: 'Arabic Salad', desc: 'Finely chopped tomato, cucumber and herbs with a tangy lemon dressing.' },
+    ar: { name: 'سلطة عربية', desc: 'طماطم وخيار وأعشاب مفرومة ناعماً مع صلصة الليمون المنعشة.' },
+    ru: { name: 'Арабский салат', desc: 'Мелко нарезанные томаты, огурец и зелень с пикантной лимонной заправкой.' },
+    hi: { name: 'अरबी सलाद', desc: 'बारीक कटे टमाटर, खीरा और जड़ी-बूटियाँ, चटपटी नींबू ड्रेसिंग के साथ।' },
   },
   {
     id: 'tabbouleh',
     category: 'mezze',
     price: 29,
-    en: {
-      name: 'Tabbouleh',
-      desc: 'Fresh parsley, mint, tomato and bulgur with olive oil and lemon.',
-    },
-    ar: {
-      name: 'تبولة',
-      desc: 'بقدونس ونعناع وطماطم وبرغل مع زيت الزيتون والليمون.',
-    },
+    en: { name: 'Tabbouleh', desc: 'Fresh parsley, mint, tomato and bulgur with olive oil and lemon.' },
+    ar: { name: 'تبولة', desc: 'بقدونس ونعناع وطماطم وبرغل مع زيت الزيتون والليمون.' },
+    ru: { name: 'Табуле', desc: 'Свежая петрушка, мята, томаты и булгур с оливковым маслом и лимоном.' },
+    hi: { name: 'तब्बूलेह', desc: 'ताज़ा अजमोद, पुदीना, टमाटर और बुलगुर, जैतून तेल और नींबू के साथ।' },
   },
   {
     id: 'fattoush',
     category: 'mezze',
     price: 29,
-    en: {
-      name: 'Fattoush',
-      desc: 'Crisp greens and vegetables with sumac and crunchy toasted bread.',
-    },
-    ar: {
-      name: 'فتوش',
-      desc: 'خضار مقرمشة مع السماق وقطع الخبز المحمص.',
-    },
+    en: { name: 'Fattoush', desc: 'Crisp greens and vegetables with sumac and crunchy toasted bread.' },
+    ar: { name: 'فتوش', desc: 'خضار مقرمشة مع السماق وقطع الخبز المحمص.' },
+    ru: { name: 'Фаттуш', desc: 'Хрустящая зелень и овощи с сумахом и хрустящим поджаренным хлебом.' },
+    hi: { name: 'फ़त्तूश', desc: 'कुरकुरी हरी सब्ज़ियाँ सुमाक और कुरकुरी टोस्टेड ब्रेड के साथ।' },
   },
   {
     id: 'hummus',
     category: 'mezze',
     price: 29,
-    en: {
-      name: 'Hummus',
-      desc: 'Silky chickpea hummus served with warm bread and vegetables.',
-    },
-    ar: {
-      name: 'حمص',
-      desc: 'حمص ناعم يقدم مع الخبز الساخن والخضار.',
-    },
+    en: { name: 'Hummus', desc: 'Silky chickpea hummus served with warm bread and vegetables.' },
+    ar: { name: 'حمص', desc: 'حمص ناعم يقدم مع الخبز الساخن والخضار.' },
+    ru: { name: 'Хумус', desc: 'Шелковистый хумус из нута, подаётся с тёплым хлебом и овощами.' },
+    hi: { name: 'हम्मस', desc: 'रेशमी चना हम्मस, गर्म ब्रेड और सब्ज़ियों के साथ।' },
   },
   {
     id: 'garlic-cream',
     category: 'mezze',
     price: 26,
-    en: {
-      name: 'Garlic Cream',
-      desc: 'Our whipped garlic cream — the essential partner for every grill.',
-    },
-    ar: {
-      name: 'كريمة ثوم',
-      desc: 'كريمة الثوم المخفوقة لدينا — الرفيق الأساسي لكل مشويات.',
-    },
+    en: { name: 'Garlic Cream', desc: 'Our whipped garlic cream, the essential partner for every grill.' },
+    ar: { name: 'كريمة ثوم', desc: 'كريمة الثوم المخفوقة لدينا، الرفيق الأساسي لكل مشويات.' },
+    ru: { name: 'Чесночный крем', desc: 'Наш взбитый чесночный крем, незаменимый спутник любого гриля.' },
+    hi: { name: 'गार्लिक क्रीम', desc: 'हमारी फेंटी हुई गार्लिक क्रीम, हर ग्रिल की ज़रूरी साथी।' },
   },
   {
     id: 'fried-kibbeh',
     category: 'mezze',
     price: 32,
-    en: {
-      name: 'Fried Kibbeh (6 pcs)',
-      desc: 'Golden, crisp kibbeh shells filled with spiced minced meat and nuts.',
-    },
-    ar: {
-      name: 'كبة مقلية (٦ قطع)',
-      desc: 'أقراص كبة ذهبية مقرمشة محشوة باللحم المفروم المتبل والمكسرات.',
-    },
+    en: { name: 'Fried Kibbeh (6 pcs)', desc: 'Golden, crisp kibbeh shells filled with spiced minced meat and nuts.' },
+    ar: { name: 'كبة مقلية (٦ قطع)', desc: 'أقراص كبة ذهبية مقرمشة محشوة باللحم المفروم المتبل والمكسرات.' },
+    ru: { name: 'Жареная киббе (6 шт.)', desc: 'Золотистые хрустящие киббе с пряным фаршем и орехами.' },
+    hi: { name: 'फ्राइड किब्बेह (6 पीस)', desc: 'सुनहरी कुरकुरी किब्बेह, मसालेदार कीमे और मेवों से भरी हुई।' },
   },
 
-  // ---- Sweets & Juices ----
+  // ---- Sweets and Juices ----
   {
     id: 'kunafa-cheese',
     category: 'sweets',
     price: 35,
     tag: 'signature',
-    en: {
-      name: 'Nabulsi Kunafa with Cheese',
-      desc: 'The famous Nabulsi kunafa with pistachio, served warm with syrup.',
-    },
-    ar: {
-      name: 'كنافة نابلسية بالجبنة',
-      desc: 'الكنافة النابلسية الشهيرة بالفستق، تقدم ساخنة مع القطر.',
-    },
+    en: { name: 'Nabulsi Kunafa with Cheese', desc: 'The famous Nabulsi kunafa with pistachio, served warm with syrup.' },
+    ar: { name: 'كنافة نابلسية بالجبنة', desc: 'الكنافة النابلسية الشهيرة بالفستق، تقدم ساخنة مع القطر.' },
+    ru: { name: 'Набулси кнафе с сыром', desc: 'Знаменитая набульская кнафе с фисташками, подаётся тёплой с сиропом.' },
+    hi: { name: 'चीज़ के साथ नाबुलसी कुनाफ़ा', desc: 'पिस्ते के साथ मशहूर नाबुलसी कुनाफ़ा, सिरप के साथ गर्म परोसा जाता है।' },
   },
   {
     id: 'kunafa-qushta',
     category: 'sweets',
     price: 35,
-    en: {
-      name: 'Nabulsi Kunafa with Qushta',
-      desc: 'Kunafa layered with rich qushta cream, pistachio and syrup.',
-    },
-    ar: {
-      name: 'كنافة نابلسية بالقشطة',
-      desc: 'كنافة بطبقات القشطة الغنية والفستق والقطر.',
-    },
+    en: { name: 'Nabulsi Kunafa with Qushta', desc: 'Kunafa layered with rich qushta cream, pistachio and syrup.' },
+    ar: { name: 'كنافة نابلسية بالقشطة', desc: 'كنافة بطبقات القشطة الغنية والفستق والقطر.' },
+    ru: { name: 'Набулси кнафе с куштой', desc: 'Кнафе слоями с насыщенным кремом кушта, фисташками и сиропом.' },
+    hi: { name: 'कुश्ता के साथ नाबुलसी कुनाफ़ा', desc: 'घनी कुश्ता क्रीम, पिस्ता और सिरप की परतों वाला कुनाफ़ा।' },
   },
   {
     id: 'orange-juice',
     category: 'sweets',
     price: 34,
-    en: {
-      name: 'Fresh Orange Juice',
-      desc: 'Freshly squeezed oranges, nothing added.',
-    },
-    ar: {
-      name: 'عصير برتقال طازج',
-      desc: 'برتقال يعصر طازجاً، دون أي إضافات.',
-    },
+    en: { name: 'Fresh Orange Juice', desc: 'Freshly squeezed oranges, nothing added.' },
+    ar: { name: 'عصير برتقال طازج', desc: 'برتقال يعصر طازجاً، دون أي إضافات.' },
+    ru: { name: 'Свежий апельсиновый сок', desc: 'Свежевыжатые апельсины, без добавок.' },
+    hi: { name: 'ताज़ा संतरे का जूस', desc: 'ताज़ा निचोड़े संतरे, कुछ भी मिलाया नहीं।' },
   },
   {
     id: 'pomegranate-juice',
     category: 'sweets',
     price: 29,
-    en: {
-      name: 'Fresh Pomegranate Juice',
-      desc: 'Ruby-red pomegranate, pressed to order.',
-    },
-    ar: {
-      name: 'عصير رمان طازج',
-      desc: 'رمان أحمر يعصر عند الطلب.',
-    },
+    en: { name: 'Fresh Pomegranate Juice', desc: 'Ruby-red pomegranate, pressed to order.' },
+    ar: { name: 'عصير رمان طازج', desc: 'رمان أحمر يعصر عند الطلب.' },
+    ru: { name: 'Свежий гранатовый сок', desc: 'Рубиново-красный гранат, выжимается при заказе.' },
+    hi: { name: 'ताज़ा अनार का जूस', desc: 'लाल अनार, ऑर्डर पर निचोड़ा जाता है।' },
   },
 
   // ---- Family ----
@@ -326,27 +235,18 @@ export const menuItems = [
     id: 'family-combo-4',
     category: 'family',
     price: 310,
-    en: {
-      name: 'Family Combo — 4 Persons',
-      desc: '1 kg mixed grill with spiced plate, fattoush, fried kibbeh, hummus, garlic cream, pickles, fries and bread.',
-    },
-    ar: {
-      name: 'وجبة عائلية — ٤ أشخاص',
-      desc: 'كيلو مشاوي مشكلة مع صحن متبل وفتوش وكبة مقلية وحمص وكريمة ثوم ومخلل وبطاطس وخبز.',
-    },
+    en: { name: 'Family Combo for 4 Persons', desc: '1 kg mixed grill with spiced plate, fattoush, fried kibbeh, hummus, garlic cream, pickles, fries and bread.' },
+    ar: { name: 'وجبة عائلية لأربعة أشخاص', desc: 'كيلو مشاوي مشكلة مع صحن متبل وفتوش وكبة مقلية وحمص وكريمة ثوم ومخلل وبطاطس وخبز.' },
+    ru: { name: 'Семейное комбо на 4 персоны', desc: '1 кг ассорти гриль с пряной тарелкой, фаттушем, жареной киббе, хумусом, чесночным кремом, соленьями, картофелем фри и хлебом.' },
+    hi: { name: '4 लोगों के लिए फैमिली कॉम्बो', desc: '1 किलो मिक्स्ड ग्रिल मसालेदार प्लेट, फ़त्तूश, फ्राइड किब्बेह, हम्मस, गार्लिक क्रीम, अचार, फ्राइज़ और ब्रेड के साथ।' },
   },
   {
     id: 'family-combo-6',
     category: 'family',
     price: 380,
-    en: {
-      name: 'Family Combo — 6 Persons',
-      desc: '1 kg grills plus charcoal chicken, tabbouleh, fattoush, kibbeh, mutabal, fries and bread for the whole table.',
-    },
-    ar: {
-      name: 'وجبة عائلية — ٦ أشخاص',
-      desc: 'كيلو مشاوي مع دجاج على الفحم وتبولة وفتوش وكبة ومتبل وبطاطس وخبز لكل العائلة.',
-    },
+    en: { name: 'Family Combo for 6 Persons', desc: '1 kg grills plus charcoal chicken, tabbouleh, fattoush, kibbeh, mutabal, fries and bread for the whole table.' },
+    ar: { name: 'وجبة عائلية لستة أشخاص', desc: 'كيلو مشاوي مع دجاج على الفحم وتبولة وفتوش وكبة ومتبل وبطاطس وخبز لكل العائلة.' },
+    ru: { name: 'Семейное комбо на 6 персон', desc: '1 кг гриля плюс курица на углях, табуле, фаттуш, киббе, мутабаль, картофель фри и хлеб на весь стол.' },
+    hi: { name: '6 लोगों के लिए फैमिली कॉम्बो', desc: '1 किलो ग्रिल के साथ चारकोल चिकन, तब्बूलेह, फ़त्तूश, किब्बेह, मुतब्बल, फ्राइज़ और ब्रेड पूरे टेबल के लिए।' },
   },
 ];
-

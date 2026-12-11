@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { LogoMark, SunIcon, MoonIcon, MenuIcon, CloseIcon } from './icons.jsx';
+import { LogoMark, SunIcon, MoonIcon, MenuIcon, CloseIcon, ChevronDownIcon } from './icons.jsx';
+import { languages } from '../i18n.js';
 
 export const routes = [
   { id: 'home', hash: '#/' },
@@ -9,7 +10,7 @@ export const routes = [
   { id: 'visit', hash: '#/visit' },
 ];
 
-export default function Header({ t, route, theme, onToggleTheme, onToggleLang }) {
+export default function Header({ t, lang, route, theme, onToggleTheme, onLangChange }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -19,7 +20,7 @@ export default function Header({ t, route, theme, onToggleTheme, onToggleLang })
   useEffect(() => {
     document.body.classList.toggle('no-scroll', open);
     return () => document.body.classList.remove('no-scroll');
-  }, [open ]);
+  }, [open]);
 
   return (
     <header className="site-header">
@@ -56,14 +57,21 @@ export default function Header({ t, route, theme, onToggleTheme, onToggleLang })
           >
             {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
           </button>
-          <button
-            type="button"
-            className="lang-btn"
-            onClick={onToggleLang}
-            aria-label={t.languageLabel}
-          >
-            {t.languageName}
-          </button>
+          <span className="lang-select-wrap">
+            <select
+              className="lang-select"
+              value={lang}
+              onChange={(event) => onLangChange(event.target.value)}
+              aria-label={t.languageLabel}
+            >
+              {languages.map((language) => (
+                <option key={language.id} value={language.id}>
+                  {language.flag} {language.label}
+                </option>
+              ))}
+            </select>
+            <ChevronDownIcon size={15} />
+          </span>
           <button
             type="button"
             className="icon-btn nav-toggle"

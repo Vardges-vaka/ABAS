@@ -1,37 +1,64 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
+import OrderModal from './components/OrderModal.jsx';
 import Home from './pages/Home.jsx';
 import Menu from './pages/Menu.jsx';
 import About from './pages/About.jsx';
 import Order from './pages/Order.jsx';
 import Visit from './pages/Visit.jsx';
-import { PhoneIcon, FlameIcon, PinIcon } from './components/icons.jsx';
+import Privacy from './pages/Privacy.jsx';
+import Faq from './pages/Faq.jsx';
+import { PhoneIcon, FlameIcon, PinIcon, WhatsAppIcon } from './components/icons.jsx';
 import { links, strings } from './i18n.js';
 
 const pageTitles = {
   en: {
-    home: 'Al Bait Al Soory | مطعم البيت السوري — Arjan, Dubai',
-    menu: 'Menu — Al Bait Al Soory, Arjan Dubai',
-    about: 'About — Al Bait Al Soory, Arjan Dubai',
-    order: 'Order — Al Bait Al Soory, Arjan Dubai',
-    visit: 'Visit Us — Al Bait Al Soory, Arjan Dubai',
+    home: 'Al Bait Al Soory | Syrian Restaurant in Arjan, Dubai',
+    menu: 'Menu | Al Bait Al Soory, Arjan Dubai',
+    about: 'About Us | Al Bait Al Soory, Arjan Dubai',
+    order: 'Order | Al Bait Al Soory, Arjan Dubai',
+    visit: 'Visit Us | Al Bait Al Soory, Arjan Dubai',
+    privacy: 'Privacy Policy | Al Bait Al Soory, Arjan Dubai',
+    faq: 'FAQ | Al Bait Al Soory, Arjan Dubai',
   },
   ar: {
-    home: 'مطعم البيت السوري | Al Bait Al Soory — أرجان، دبي',
-    menu: 'القائمة — مطعم البيت السوري، أرجان دبي',
-    about: 'من نحن — مطعم البيت السوري، أرجان دبي',
-    order: 'اطلب الآن — مطعم البيت السوري، أرجان دبي',
-    visit: 'زورونا — مطعم البيت السوري، أرجان دبي',
+    home: 'مطعم البيت السوري | مطعم سوري في أرجان، دبي',
+    menu: 'القائمة | مطعم البيت السوري، أرجان دبي',
+    about: 'من نحن | مطعم البيت السوري، أرجان دبي',
+    order: 'اطلب الآن | مطعم البيت السوري، أرجان دبي',
+    visit: 'زورونا | مطعم البيت السوري، أرجان دبي',
+    privacy: 'سياسة الخصوصية | مطعم البيت السوري، أرجان دبي',
+    faq: 'الأسئلة الشائعة | مطعم البيت السوري، أرجان دبي',
+  },
+  ru: {
+    home: 'Al Bait Al Soory | Сирийский ресторан в Арджане, Дубай',
+    menu: 'Меню | Al Bait Al Soory, Арджан, Дубай',
+    about: 'О нас | Al Bait Al Soory, Арджан, Дубай',
+    order: 'Заказать | Al Bait Al Soory, Арджан, Дубай',
+    visit: 'Как нас найти | Al Bait Al Soory, Арджан, Дубай',
+    privacy: 'Политика конфиденциальности | Al Bait Al Soory, Арджан, Дубай',
+    faq: 'Частые вопросы | Al Bait Al Soory, Арджан, Дубай',
+  },
+  hi: {
+    home: 'Al Bait Al Soory | अर्जान, दुबई में सीरियाई रेस्टोरेंट',
+    menu: 'मेनू | Al Bait Al Soory, अर्जान दुबई',
+    about: 'हमारे बारे में | Al Bait Al Soory, अर्जान दुबई',
+    order: 'ऑर्डर करें | Al Bait Al Soory, अर्जान दुबई',
+    visit: 'हमसे मिलें | Al Bait Al Soory, अर्जान दुबई',
+    privacy: 'गोपनीयता नीति | Al Bait Al Soory, अर्जान दुबई',
+    faq: 'अक्सर पूछे जाने वाले प्रश्न | Al Bait Al Soory, अर्जान दुबई',
   },
 };
 
+const routeIds = ['menu', 'about', 'order', 'visit', 'privacy', 'faq'];
+
 function routeFromHash() {
   const hash = window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
-  return ['menu', 'about', 'order', 'visit'].includes(hash) ? hash : 'home';
+  return routeIds.includes(hash) ? hash : 'home';
 }
 
-// Open daily 1:00 PM – 1:00 AM, Asia/Dubai time.
+// Open daily 1:00 PM to 1:00 AM, Asia/Dubai time.
 function useDubaiOpenStatus() {
   const [isOpen, setIsOpen] = useState(false);
   useEffect(() => {
@@ -54,11 +81,17 @@ function useDubaiOpenStatus() {
   return isOpen;
 }
 
+// Fade in .reveal elements as they enter the viewport. A MutationObserver
+// also picks up elements added later, for example menu search results.
 function useReveal(deps) {
   useEffect(() => {
-    const elements = document.querySelectorAll('.reveal:not(.is-visible)');
+    const revealAll = () => {
+      document
+        .querySelectorAll('.reveal:not(.is-visible)')
+        .forEach((el) => el.classList.add('is-visible'));
+    };
     if (!('IntersectionObserver' in window)) {
-      elements.forEach((el) => el.classList.add('is-visible'));
+      revealAll();
       return undefined;
     }
     const observer = new IntersectionObserver(
@@ -72,8 +105,21 @@ function useReveal(deps) {
       },
       { threshold: 0.08 },
     );
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    const watch = () => {
+      document
+        .querySelectorAll('.reveal:not(.is-visible)')
+        .forEach((el) => observer.observe(el));
+    };
+    watch();
+    let mutations;
+    if ('MutationObserver' in window) {
+      mutations = new MutationObserver(watch);
+      mutations.observe(document.body, { childList: true, subtree: true });
+    }
+    return () => {
+      observer.disconnect();
+      if (mutations) mutations.disconnect();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 }
@@ -92,7 +138,7 @@ function initialTheme() {
 function initialLang() {
   try {
     const saved = window.localStorage.getItem('abas-lang');
-    if (saved === 'en' || saved === 'ar') return saved;
+    if (['en', 'ar', 'ru', 'hi'].includes(saved)) return saved;
   } catch {
     /* storage unavailable */
   }
@@ -103,12 +149,14 @@ export default function App() {
   const [lang, setLang] = useState(initialLang);
   const [theme, setTheme] = useState(initialTheme);
   const [route, setRoute] = useState(routeFromHash);
+  const [selectedDish, setSelectedDish] = useState(null);
   const isOpen = useDubaiOpenStatus();
   const t = strings[lang];
 
   useEffect(() => {
     const onHashChange = () => {
       setRoute(routeFromHash());
+      setSelectedDish(null);
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
     window.addEventListener('hashchange', onHashChange);
@@ -139,16 +187,18 @@ export default function App() {
 
   useReveal([lang, route]);
 
-  const pageProps = { t, lang, isOpen };
+  const closeModal = useCallback(() => setSelectedDish(null), []);
+  const pageProps = { t, lang, isOpen, onOrder: setSelectedDish };
 
   return (
     <div className="app">
       <Header
         t={t}
+        lang={lang}
         route={route}
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-        onToggleLang={() => setLang((prev) => (prev === 'en' ? 'ar' : 'en'))}
+        onLangChange={setLang}
       />
 
       <main key={route}>
@@ -157,9 +207,22 @@ export default function App() {
         {route === 'about' && <About {...pageProps} />}
         {route === 'order' && <Order {...pageProps} />}
         {route === 'visit' && <Visit {...pageProps} />}
+        {route === 'privacy' && <Privacy {...pageProps} />}
+        {route === 'faq' && <Faq {...pageProps} />}
       </main>
 
       <Footer t={t} lang={lang} />
+
+      <a
+        className="whatsapp-float"
+        href={links.whatsapp}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={t.common.whatsappChat}
+        title={t.common.whatsappChat}
+      >
+        <WhatsAppIcon size={29} />
+      </a>
 
       <nav className="mobile-bar" aria-label={t.mobileBar.order}>
         <a href={links.phoneHref}>
@@ -172,6 +235,10 @@ export default function App() {
           <PinIcon /> {t.mobileBar.directions}
         </a>
       </nav>
+
+      {selectedDish && (
+        <OrderModal item={selectedDish} t={t} lang={lang} onClose={closeModal} />
+      )}
     </div>
   );
 }

@@ -108,8 +108,12 @@ export const dishImages = {
 
 export const siteImages = {
   hero: {
-    src: 'https://impro.usercontent.one/appid/oneComWsb/domain/sararestaurang.se/media/sararestaurang.se/onewebmedia/dsc09505_1___serialized2.JPG?etag=W%2F%22b49870-19c6d508358%22&sourceContentType=image%2Fjpeg&quality=85&progressive',
-    credit: 'https://sararestaurang.se/menu',
+    src: 'https://rs-menus-api.roocdn.com/images/68e9799a-be24-470e-80ad-c56742a8d351/image.jpeg',
+    credit: 'https://deliveroo.ae/menu/al-ain/al-wutah/sizzle-grill-al-ain',
+  },
+  feast: {
+    src: 'https://orangeroom-lebanesemile.co.uk/cf-cgi/families/4591/resource-types/background.png?ts=2025-11-21T07%3A53%3A12&width=3840&height=2160&fit=cover&quality=90&format=auto',
+    credit: 'https://www.orangeroom-lebanesemile.co.uk/',
   },
   grillSmoke: {
     src: 'https://nativedelightplus.ng/assets/zone-grills-0pqguaOW.jpg',

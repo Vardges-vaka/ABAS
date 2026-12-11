@@ -2,7 +2,7 @@ import SafeImage from './SafeImage.jsx';
 import { FlameIcon } from './icons.jsx';
 import { dishImages } from '../data/images.js';
 
-export default function DishCard({ item, lang, t }) {
+export default function DishCard({ item, lang, t, onOrder }) {
   const copy = item[lang];
   const image = dishImages[item.id];
   return (
@@ -21,6 +21,14 @@ export default function DishCard({ item, lang, t }) {
           </span>
         )}
         <p>{copy.desc}</p>
+        <button
+          type="button"
+          className="btn btn-primary dish-order-btn"
+          onClick={() => onOrder(item)}
+          aria-label={`${t.common.order}: ${copy.name}`}
+        >
+          <FlameIcon size={15} /> {t.common.order}
+        </button>
       </div>
     </article>
   );

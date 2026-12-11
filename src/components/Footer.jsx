@@ -1,8 +1,24 @@
-import { LogoMark, PhoneIcon, PinIcon, ExternalIcon } from './icons.jsx';
+import {
+  LogoMark,
+  PhoneIcon,
+  PinIcon,
+  InstagramIcon,
+  FacebookIcon,
+  TikTokIcon,
+  WhatsAppIcon,
+} from './icons.jsx';
+import AggregatorLogo from './AggregatorLogo.jsx';
 import { routes } from './Header.jsx';
-import { links } from '../i18n.js';
+import { aggregators, aggregatorHref, links } from '../i18n.js';
 
 export default function Footer({ t, lang }) {
+  const socials = [
+    { id: 'instagram', label: 'Instagram', href: links.instagram, Icon: InstagramIcon },
+    { id: 'facebook', label: 'Facebook', href: links.facebook, Icon: FacebookIcon },
+    { id: 'tiktok', label: 'TikTok', href: links.tiktok, Icon: TikTokIcon },
+    { id: 'whatsapp', label: 'WhatsApp', href: links.whatsapp, Icon: WhatsAppIcon },
+  ];
+
   return (
     <footer className="site-footer">
       <div className="container footer-grid">
@@ -15,6 +31,22 @@ export default function Footer({ t, lang }) {
             </span>
           </a>
           <p>{t.footer.blurb}</p>
+          <h3 className="footer-follow">{t.common.followUs}</h3>
+          <div className="footer-socials">
+            {socials.map(({ id, label, href, Icon }) => (
+              <a
+                key={id}
+                className="social-btn"
+                href={href}
+                aria-label={label}
+                {...(href.startsWith('http')
+                  ? { target: '_blank', rel: 'noreferrer' }
+                  : {})}
+              >
+                <Icon size={19} />
+              </a>
+            ))}
+          </div>
         </div>
 
         <nav className="footer-col" aria-label={t.footer.explore}>
@@ -37,22 +69,33 @@ export default function Footer({ t, lang }) {
           <span className="footer-hours">{t.common.hoursShort}</span>
         </div>
 
-        <div className="footer-col">
+        <div className="footer-col footer-order-col">
           <h3>{t.footer.orderTitle}</h3>
-          <a href={links.careem[lang]} target="_blank" rel="noreferrer">
-            Careem <ExternalIcon />
-          </a>
-          <a href={links.talabat[lang]} target="_blank" rel="noreferrer">
-            Talabat <ExternalIcon />
-          </a>
-          <a href={links.eateasy} target="_blank" rel="noreferrer">
-            EatEasy <ExternalIcon />
-          </a>
+          {aggregators.map((agg) => (
+            <a
+              key={agg.id}
+              className="footer-agg-link"
+              href={aggregatorHref(agg.id, lang)}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${t.common.order}: ${agg.name}`}
+            >
+              <AggregatorLogo id={agg.id} size="sm" />
+            </a>
+          ))}
         </div>
+
+        <nav className="footer-col" aria-label={t.footer.legalTitle}>
+          <h3>{t.footer.legalTitle}</h3>
+          <a href="#/privacy">{t.nav.privacy}</a>
+          <a href="#/faq">{t.nav.faq}</a>
+        </nav>
       </div>
       <div className="container footer-bottom">
         <p>{t.footer.note}</p>
-        <p>© {new Date().getFullYear()} {t.footer.rights}</p>
+        <p>
+          © {new Date().getFullYear()} {t.footer.rights}
+        </p>
       </div>
     </footer>
   );

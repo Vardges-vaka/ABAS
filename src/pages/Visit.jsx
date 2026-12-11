@@ -1,8 +1,9 @@
 import PageHero from '../components/PageHero.jsx';
+import { OrderOptions } from '../components/AggregatorLogo.jsx';
 import { PinIcon, ClockIcon, PhoneIcon, CheckIcon, ExternalIcon } from '../components/icons.jsx';
 import { links } from '../i18n.js';
 
-export default function Visit({ t, isOpen }) {
+export default function Visit({ t, lang, isOpen }) {
   return (
     <>
       <PageHero eyebrow={t.visitPage.eyebrow} title={t.visitPage.title} />
@@ -70,6 +71,17 @@ export default function Visit({ t, isOpen }) {
                 {t.visitPage.mapFallback}
               </a>
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-alt">
+        <div className="container">
+          <div className="order-strip reveal">
+            <p className="eyebrow">{t.visitPage.orderEyebrow}</p>
+            <h2>{t.visitPage.orderTitle}</h2>
+            <p className="section-sub">{t.visitPage.orderBody}</p>
+            <OrderOptions t={t} lang={lang} />
           </div>
         </div>
       </section>

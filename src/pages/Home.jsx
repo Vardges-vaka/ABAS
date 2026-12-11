@@ -1,10 +1,18 @@
 import SafeImage from '../components/SafeImage.jsx';
 import DishCard from '../components/DishCard.jsx';
-import { StarIcon, ClockIcon, PinIcon, ArrowIcon, FlameIcon } from '../components/icons.jsx';
+import { OrderOptions } from '../components/AggregatorLogo.jsx';
+import {
+  StarIcon,
+  ClockIcon,
+  PinIcon,
+  ArrowIcon,
+  FlameIcon,
+} from '../components/icons.jsx';
 import { menuItems } from '../data/menu.js';
-import { siteImages } from '../data/images.js';
+import { dishImages, siteImages } from '../data/images.js';
+import { links } from '../i18n.js';
 
-export default function Home({ t, lang, isOpen }) {
+export default function Home({ t, lang, isOpen, onOrder }) {
   const signature = menuItems.filter((i) => i.tag === 'signature');
   const extra = menuItems.find((i) => i.id === 'arayes-plate');
   const featured = [...signature, extra].filter(Boolean);
@@ -14,7 +22,11 @@ export default function Home({ t, lang, isOpen }) {
       <section className="hero">
         <SafeImage src={siteImages.hero.src} alt={t.home.heroAlt} className="hero-photo" eager />
         <div className="hero-shade" aria-hidden="true" />
+        <div className="hero-vignette" aria-hidden="true" />
         <div className="container hero-content">
+          <p className="hero-badge">
+            <StarIcon size={14} /> {t.home.heroBadge}
+          </p>
           <p className="eyebrow hero-eyebrow">
             <FlameIcon size={15} /> {t.home.heroEyebrow}
           </p>
@@ -50,7 +62,18 @@ export default function Home({ t, lang, isOpen }) {
         </div>
       </section>
 
-      <section className="section">
+      <div className="container stats-wrap">
+        <div className="stats-card reveal">
+          {t.home.stats.map((stat) => (
+            <div className="stat" key={stat.label}>
+              <span className="stat-value">{stat.value}</span>
+              <span className="stat-label">{stat.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <section className="section section-after-stats">
         <div className="container">
           <p className="eyebrow">{t.home.signatureEyebrow}</p>
           <div className="section-head">
@@ -62,7 +85,7 @@ export default function Home({ t, lang, isOpen }) {
           <p className="section-sub">{t.home.signatureSub}</p>
           <div className="dish-grid">
             {featured.map((item) => (
-              <DishCard key={item.id} item={item} lang={lang} t={t} />
+              <DishCard key={item.id} item={item} lang={lang} t={t} onOrder={onOrder} />
             ))}
           </div>
         </div>
@@ -70,11 +93,23 @@ export default function Home({ t, lang, isOpen }) {
 
       <section className="section section-alt">
         <div className="container split">
-          <SafeImage
-            src={siteImages.grillSmoke.src}
-            alt={t.aboutPage.galleryAlts.grill}
-            className="split-photo reveal"
-          />
+          <div className="collage reveal">
+            <SafeImage
+              src={siteImages.feast.src}
+              alt={t.aboutPage.galleryAlts.feast}
+              className="collage-main"
+            />
+            <SafeImage
+              src={siteImages.grillSmoke.src}
+              alt={t.aboutPage.galleryAlts.grill}
+              className="collage-small collage-small-a"
+            />
+            <SafeImage
+              src={dishImages['kunafa-cheese'].src}
+              alt={t.aboutPage.galleryAlts.kunafa}
+              className="collage-small collage-small-b"
+            />
+          </div>
           <div className="reveal">
             <p className="eyebrow">{t.home.aboutEyebrow}</p>
             <h2>{t.home.aboutTitle}</h2>
@@ -99,6 +134,7 @@ export default function Home({ t, lang, isOpen }) {
       <section className="section">
         <div className="container">
           <div className="reviews-card reveal">
+            <p className="eyebrow reviews-eyebrow">{t.home.reviewsEyebrow}</p>
             <div className="reviews-stars" aria-label={t.common.rating}>
               {Array.from({ length: 5 }).map((_, i) => (
                 <StarIcon key={i} size={22} />
@@ -114,21 +150,41 @@ export default function Home({ t, lang, isOpen }) {
               ))}
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="teaser-grid">
-            <div className="teaser-card reveal">
-              <h3>{t.home.orderTitle}</h3>
-              <p>{t.home.orderBody}</p>
-              <a className="btn btn-primary" href="#/order">
-                {t.common.orderCta} <ArrowIcon />
-              </a>
-            </div>
-            <div className="teaser-card reveal">
-              <h3>{t.home.visitTitle}</h3>
+      <section className="section section-alt">
+        <div className="container">
+          <div className="order-strip reveal">
+            <p className="eyebrow">{t.home.orderEyebrow}</p>
+            <h2>{t.home.orderTitle}</h2>
+            <p className="section-sub">{t.home.orderBody}</p>
+            <OrderOptions t={t} lang={lang} />
+          </div>
+
+          <div className="visit-teaser reveal">
+            <SafeImage
+              src={siteImages.interior.src}
+              alt={t.aboutPage.galleryAlts.interior}
+              className="visit-teaser-photo"
+            />
+            <div className="visit-teaser-body">
+              <p className="eyebrow">{t.home.visitEyebrow}</p>
+              <h2>{t.home.visitTitle}</h2>
               <p>{t.home.visitBody}</p>
-              <a className="btn btn-secondary" href="#/visit">
-                {t.common.visitCta} <ArrowIcon />
-              </a>
+              <div className="visit-teaser-ctas">
+                <a className="btn btn-primary" href="#/visit">
+                  {t.common.visitCta} <ArrowIcon />
+                </a>
+                <a
+                  className="btn btn-secondary"
+                  href={links.directions}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <PinIcon size={16} /> {t.common.directions}
+                </a>
+              </div>
             </div>
           </div>
         </div>
