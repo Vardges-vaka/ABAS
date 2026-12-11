@@ -19,7 +19,7 @@ export default function Home({ t, lang, isOpen, onOrder }) {
   usePageMeta(t.titles.home, t.home.heroSub);
   const signature = menuItems.filter((i) => i.tag === 'signature');
   const extra = menuItems.find((i) => i.id === 'arayes-plate');
-  const featured = [...signature, extra].filter(Boolean);
+  const featured = [...signature, extra].filter((i, idx, arr) => i && arr.indexOf(i) === idx);
 
   return (
     <>

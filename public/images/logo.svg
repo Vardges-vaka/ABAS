@@ -22,14 +22,13 @@
   
 
   <circle cx="600" cy="600" r="600" fill="#000"/>
-  <circle style="display:none" cx="600" cy="560" r="330" fill="#f26a12" filter="blur(60px)" style="filter: blur(60px)"/>
-
+  
   <!-- rings -->
-  <circle class="ring" cx="600" cy="600" r="545" stroke="url(#ring)" stroke-width="14" transform="rotate(150 600 600)"/>
-  <circle class="ring r2" cx="600" cy="600" r="518" stroke="url(#ring2)" stroke-width="9" transform="rotate(-30 600 600)"/>
+  <circle class="ring" fill="none" stroke-linecap="round" cx="600" cy="600" r="545" stroke="url(#ring)" stroke-width="14" transform="rotate(150 600 600)"/>
+  <circle class="ring r2" fill="none" stroke-linecap="round" cx="600" cy="600" r="518" stroke="url(#ring2)" stroke-width="9" transform="rotate(-30 600 600)"/>
 
   <!-- house -->
-  <path class="house" d="M488 742 V420 H318 L640 168 L778 276 V188 H836 V322 L908 380"/>
+  <path class="house" fill="none" stroke="url(#red)" stroke-width="46" stroke-linejoin="miter" d="M488 742 V420 H318 L640 168 L778 276 V188 H836 V322 L908 380"/>
 
   <!-- swoosh -->
   <g class="swoosh">

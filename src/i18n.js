@@ -11,8 +11,7 @@ export const links = {
   linkedin: '#',
   // TODO: replace with verified URL when available.
   youtube: '#',
-  // TODO: replace with the real PDF menu URL when the file is provided.
-  pdfMenu: '#',
+  pdfMenu: (lang) => `/menus/al-bait-al-soory-menu-${lang}.pdf`,
   logo: '/images/logo-animated.svg',
   directions: 'https://maps.app.goo.gl/g9iTmW88bJPm8x2x6?g_st=ic',
   mapEmbed: 'https://www.google.com/maps?q=25.0676461,55.234321&z=16&output=embed',
@@ -63,7 +62,7 @@ export const strings = {
       rating: '4.6 stars from 101 Google reviews', location: 'Arjan, Al Barsha South, Dubai',
       orderCta: 'Order now', menuCta: 'View the menu', visitCta: 'Plan your visit', aboutCta: 'Our story',
       signature: 'Signature', priceBySize: 'Price by size', tbc: 'TBC', currency: 'AED', callUs: 'Call us', directions: 'Get directions',
-      order: 'Order', whatsapp: 'WhatsApp', whatsappChat: 'Chat on WhatsApp', call: 'Call', close: 'Close', followUs: 'Follow us',
+      order: 'Order', whatsapp: 'Order on WhatsApp', whatsappChat: 'Chat on WhatsApp', call: 'Call', close: 'Close', followUs: 'Follow us',
     },
     home: {
       heroEyebrow: 'Syrian family restaurant in Arjan',
@@ -243,7 +242,7 @@ export const strings = {
       rating: '4.6 نجوم من 101 تقييم على Google', location: 'أرجان، البرشاء جنوب، دبي',
       orderCta: 'اطلب الآن', menuCta: 'تصفح القائمة', visitCta: 'خطط لزيارتك', aboutCta: 'قصتنا',
       signature: 'طبق مميز', priceBySize: 'السعر حسب الحجم', tbc: 'قريباً', currency: 'درهم', callUs: 'اتصل بنا', directions: 'احصل على الاتجاهات',
-      order: 'اطلب', whatsapp: 'WhatsApp', whatsappChat: 'تحدث عبر WhatsApp', call: 'اتصال', close: 'إغلاق', followUs: 'تابعنا',
+      order: 'اطلب', whatsapp: 'اطلب عبر واتساب', whatsappChat: 'تحدث عبر واتساب', call: 'اتصال', close: 'إغلاق', followUs: 'تابعنا',
     },
     home: {
       heroEyebrow: 'مطعم عائلي سوري في أرجان',
@@ -293,7 +292,7 @@ export const strings = {
     },
     modal: {
       choose: 'اختر طريقة الطلب', priceNote: 'قد تختلف الأسعار حسب المنصة.',
-      call: 'اتصل بالمطعم', whatsapp: 'اطلب عبر WhatsApp',
+      call: 'اتصل بالمطعم', whatsapp: 'اطلب عبر واتساب',
       whatsappMessage: 'مرحباً مطعم البيت السوري، أود طلب {dish}. يرجى إعلامي بالتفاصيل. شكراً لكم.',
       close: 'إغلاق',
     },
@@ -423,7 +422,7 @@ export const strings = {
       rating: '4,6 звезды по 101 отзыву в Google', location: 'Arjan, Al Barsha South, Дубай',
       orderCta: 'Заказать', menuCta: 'Смотреть меню', visitCta: 'Как нас найти', aboutCta: 'Наша история',
       signature: 'Фирменное', priceBySize: 'Цена по размеру', tbc: 'Уточняется', currency: 'AED', callUs: 'Позвонить нам', directions: 'Построить маршрут',
-      order: 'Заказать', whatsapp: 'WhatsApp', whatsappChat: 'Написать в WhatsApp', call: 'Позвонить', close: 'Закрыть', followUs: 'Мы в соцсетях',
+      order: 'Заказать', whatsapp: 'Заказать в WhatsApp', whatsappChat: 'Написать в WhatsApp', call: 'Позвонить', close: 'Закрыть', followUs: 'Мы в соцсетях',
     },
     home: {
       heroEyebrow: 'Сирийский семейный ресторан в районе Arjan',
@@ -603,7 +602,7 @@ export const strings = {
       rating: '101 Google समीक्षाओं से 4.6 स्टार', location: 'अरजन, अल बरशा साउथ, दुबई',
       orderCta: 'अभी ऑर्डर करें', menuCta: 'मेनू देखें', visitCta: 'अपनी यात्रा की योजना बनाएं', aboutCta: 'हमारी कहानी',
       signature: 'खास', priceBySize: 'आकार के अनुसार कीमत', tbc: 'जल्द', currency: 'AED', callUs: 'हमें कॉल करें', directions: 'दिशा निर्देश पाएं',
-      order: 'ऑर्डर', whatsapp: 'WhatsApp', whatsappChat: 'WhatsApp पर चैट करें', call: 'कॉल', close: 'बंद करें', followUs: 'हमें फ़ॉलो करें',
+      order: 'ऑर्डर', whatsapp: 'WhatsApp पर ऑर्डर करें', whatsappChat: 'WhatsApp पर चैट करें', call: 'कॉल', close: 'बंद करें', followUs: 'हमें फ़ॉलो करें',
     },
     home: {
       heroEyebrow: 'अरजन में सीरियाई पारिवारिक रेस्तरां',

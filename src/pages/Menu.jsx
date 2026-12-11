@@ -127,8 +127,7 @@ export default function Menu({ t, lang, onOrder }) {
             </div>
 
             <div className="menu-toolbar-meta">
-              {/* TODO: point to the real PDF menu file when provided. */}
-              <a className="btn btn-outline pdf-menu-btn" href={links.pdfMenu}>
+                  <a className="btn btn-outline pdf-menu-btn" href={links.pdfMenu(lang)} target="_blank" rel="noopener" download>
                 <DownloadIcon size={16} /> {t.detail.downloadPdf}
               </a>
               <p className="menu-results" aria-live="polite">

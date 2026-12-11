@@ -96,8 +96,7 @@ export default function Footer({ t, lang }) {
           <h3>{t.footer.legalTitle}</h3>
           <Link to={pathFor(lang, 'privacy')}>{t.nav.privacy}</Link>
           <Link to={pathFor(lang, 'faq')}>{t.nav.faq}</Link>
-          {/* TODO: point to the real PDF menu file when provided. */}
-          <a href={links.pdfMenu}>
+          <a href={links.pdfMenu(lang)} target="_blank" rel="noopener" download>
             <DownloadIcon size={15} /> {t.detail.downloadPdf}
           </a>
         </nav>

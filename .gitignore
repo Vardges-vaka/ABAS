@@ -30,3 +30,4 @@ pnpm-debug.log*
 !.env.example
 .claude/
 scrape/careem/images/
+build/
