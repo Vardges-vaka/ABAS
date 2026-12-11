@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 import PageHero from '../components/PageHero.jsx';
 import DishCard from '../components/DishCard.jsx';
-import { ArrowIcon, ChevronDownIcon, SearchIcon } from '../components/icons.jsx';
-import { categories, menuItems } from '../data/menu.js';
+import { ArrowIcon, ChevronDownIcon, DownloadIcon, SearchIcon } from '../components/icons.jsx';
+import { links } from '../i18n.js';
+import { categories, ingredientLabels, menuItems } from '../data/menu.js';
 
 const localeByLang = { en: 'en', ar: 'ar', ru: 'ru', hi: 'hi' };
 
@@ -17,13 +18,17 @@ function normalize(text) {
 
 function matchesQuery(item, query) {
   if (!query) return true;
+  const ingredientText = (item.ingredients || [])
+    .flatMap((key) => ['en', 'ar', 'ru', 'hi'].map((code) => ingredientLabels[key]?.[code] || ''))
+    .join(' ');
   const haystack = ['en', 'ar', 'ru', 'hi']
     .map((code) => `${item[code]?.name || ''} ${item[code]?.desc || ''}`)
-    .join(' ');
+    .join(' ')
+    .concat(' ', ingredientText);
   return normalize(haystack).includes(query);
 }
 
-export default function Menu({ t, lang, onOrder }) {
+export default function Menu({ t, lang, onOrder, onDetails }) {
   const [active, setActive] = useState('all');
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('featured');
@@ -51,6 +56,10 @@ export default function Menu({ t, lang, onOrder }) {
     }
     return filtered;
   }, [active, search, sort, lang]);
+
+  const sections = categories
+    .map((cat) => ({ cat, items: visible.filter((item) => item.category === cat.id) }))
+    .filter((section) => section.items.length > 0);
 
   return (
     <>
@@ -114,6 +123,10 @@ export default function Menu({ t, lang, onOrder }) {
             </div>
 
             <div className="menu-toolbar-meta">
+              {/* TODO: point to the real PDF menu file when provided. */}
+              <a className="btn btn-outline pdf-menu-btn" href={links.pdfMenu}>
+                <DownloadIcon size={16} /> {t.detail.downloadPdf}
+              </a>
               <p className="menu-results" aria-live="polite">
                 {t.menuPage.results.replace('{count}', String(visible.length))}
               </p>
@@ -126,11 +139,28 @@ export default function Menu({ t, lang, onOrder }) {
           </div>
 
           {visible.length > 0 ? (
-            <div className="dish-grid">
-              {visible.map((item) => (
-                <DishCard key={item.id} item={item} lang={lang} t={t} onOrder={onOrder} />
-              ))}
-            </div>
+            sections.map(({ cat, items }) => (
+              <section key={cat.id} className="menu-category" aria-label={cat[lang]}>
+                <div className="menu-category-head">
+                  <h2>{cat[lang]}</h2>
+                  <span className="menu-category-count">
+                    {t.menuPage.results.replace('{count}', String(items.length))}
+                  </span>
+                </div>
+                <div className="dish-grid">
+                  {items.map((item) => (
+                    <DishCard
+                      key={item.id}
+                      item={item}
+                      lang={lang}
+                      t={t}
+                      onOrder={onOrder}
+                      onDetails={onDetails}
+                    />
+                  ))}
+                </div>
+              </section>
+            ))
           ) : (
             <div className="menu-empty">
               <h2>{t.menuPage.emptyTitle}</h2>

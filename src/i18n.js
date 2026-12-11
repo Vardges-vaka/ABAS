@@ -7,6 +7,13 @@ export const links = {
   facebook: '#',
   // TODO: replace with verified URL when available.
   tiktok: '#',
+  // TODO: replace with verified URL when available.
+  linkedin: '#',
+  // TODO: replace with verified URL when available.
+  youtube: '#',
+  // TODO: replace with the real PDF menu URL when the file is provided.
+  pdfMenu: '#',
+  logo: 'https://www.albaitalsoorygrp.com/storage/logo/1786860521_53114.png',
   directions: 'https://maps.app.goo.gl/g9iTmW88bJPm8x2x6?g_st=ic',
   mapEmbed: 'https://www.google.com/maps?q=25.0676461,55.234321&z=16&output=embed',
   careem: {
@@ -34,10 +41,10 @@ export function aggregatorHref(id, lang) {
 }
 
 export const languages = [
-  { id: 'en', flag: '🇬🇧', label: 'English' },
-  { id: 'ar', flag: '🇦🇪', label: 'العربية' },
-  { id: 'ru', flag: '🇷🇺', label: 'Русский' },
-  { id: 'hi', flag: '🇮🇳', label: 'हिन्दी' },
+  { id: 'en', label: 'English', flag: 'https://flagcdn.com/w80/gb.png', flagAlt: 'United Kingdom flag' },
+  { id: 'ar', label: 'العربية', flag: 'https://flagcdn.com/w80/sa.png', flagAlt: 'Saudi Arabia flag' },
+  { id: 'ru', label: 'Русский', flag: 'https://flagcdn.com/w80/ru.png', flagAlt: 'Russia flag' },
+  { id: 'hi', label: 'हिन्दी', flag: 'https://flagcdn.com/w80/in.png', flagAlt: 'India flag' },
 ];
 
 export const strings = {
@@ -68,7 +75,7 @@ export const strings = {
       stats: [
         { value: '4.6', label: 'Stars from 101 Google reviews' },
         { value: '1 PM to 1 AM', label: 'Open daily' },
-        { value: '24', label: 'Dishes on the menu' },
+        { value: '25', label: 'Dishes on the menu' },
         { value: 'Arjan', label: 'Al Barsha South, Dubai' },
       ],
       signatureEyebrow: 'From the grill',
@@ -109,6 +116,13 @@ export const strings = {
       call: 'Call the restaurant', whatsapp: 'Order on WhatsApp',
       whatsappMessage: 'Hello Al Bait Al Soory, I would like to order {dish}. Please let me know the details. Thank you.',
       close: 'Close',
+    },
+    detail: {
+      details: 'Details', nutrition: 'Nutrition', perPortion: 'Approximate values per portion',
+      calories: 'Calories', protein: 'Protein', fat: 'Fat', carbs: 'Carbs', grams: 'g', kcal: 'kcal',
+      ingredients: 'Ingredients', allergens: 'Allergens', noAllergens: 'No common allergens listed',
+      allergenNote: 'Nutrition and allergen information is approximate. If you have an allergy, please contact the restaurant before ordering.',
+      downloadPdf: 'Download PDF menu',
     },
     aboutPage: {
       eyebrow: 'About us', title: 'The Syrian house, in the heart of Arjan', storyEyebrow: 'Our story',
@@ -221,7 +235,7 @@ export const strings = {
       stats: [
         { value: '4.6', label: 'نجوم من 101 تقييم على Google' },
         { value: '1 ظهراً إلى 1 ليلاً', label: 'مفتوح يومياً' },
-        { value: '24', label: 'طبقاً في القائمة' },
+        { value: '25', label: 'طبقاً في القائمة' },
         { value: 'أرجان', label: 'البرشاء جنوب، دبي' },
       ],
       signatureEyebrow: 'من المشواة',
@@ -262,6 +276,13 @@ export const strings = {
       call: 'اتصل بالمطعم', whatsapp: 'اطلب عبر WhatsApp',
       whatsappMessage: 'مرحباً مطعم البيت السوري، أود طلب {dish}. يرجى إعلامي بالتفاصيل. شكراً لكم.',
       close: 'إغلاق',
+    },
+    detail: {
+      details: 'التفاصيل', nutrition: 'القيم الغذائية', perPortion: 'قيم تقريبية لكل حصة',
+      calories: 'السعرات', protein: 'البروتين', fat: 'الدهون', carbs: 'الكربوهيدرات', grams: 'غ', kcal: 'سعرة',
+      ingredients: 'المكونات', allergens: 'مسببات الحساسية', noAllergens: 'لا توجد مسببات حساسية شائعة مذكورة',
+      allergenNote: 'معلومات القيم الغذائية والحساسية تقريبية. إذا كانت لديك حساسية، يرجى التواصل مع المطعم قبل الطلب.',
+      downloadPdf: 'تحميل قائمة PDF',
     },
     aboutPage: {
       eyebrow: 'من نحن', title: 'البيت السوري، في قلب أرجان', storyEyebrow: 'قصتنا',
@@ -374,7 +395,7 @@ export const strings = {
       stats: [
         { value: '4,6', label: 'Звезды по 101 отзыву в Google' },
         { value: '13:00 до 01:00', label: 'Открыто ежедневно' },
-        { value: '24', label: 'Блюда в меню' },
+        { value: '25', label: 'Блюда в меню' },
         { value: 'Arjan', label: 'Al Barsha South, Дубай' },
       ],
       signatureEyebrow: 'С гриля',
@@ -415,6 +436,13 @@ export const strings = {
       call: 'Позвонить в ресторан', whatsapp: 'Заказать в WhatsApp',
       whatsappMessage: 'Здравствуйте, Al Bait Al Soory! Я хотел бы заказать: {dish}. Подскажите, пожалуйста, детали. Спасибо.',
       close: 'Закрыть',
+    },
+    detail: {
+      details: 'Подробнее', nutrition: 'Пищевая ценность', perPortion: 'Примерные значения на порцию',
+      calories: 'Калории', protein: 'Белки', fat: 'Жиры', carbs: 'Углеводы', grams: 'г', kcal: 'ккал',
+      ingredients: 'Состав', allergens: 'Аллергены', noAllergens: 'Распространённые аллергены не указаны',
+      allergenNote: 'Информация о пищевой ценности и аллергенах является примерной. Если у вас есть аллергия, свяжитесь с рестораном перед заказом.',
+      downloadPdf: 'Скачать меню в PDF',
     },
     aboutPage: {
       eyebrow: 'О нас', title: 'Сирийский дом в сердце района Arjan', storyEyebrow: 'Наша история',
@@ -527,7 +555,7 @@ export const strings = {
       stats: [
         { value: '4.6', label: '101 Google समीक्षाओं से स्टार' },
         { value: 'दोपहर 1 से रात 1', label: 'रोज़ खुला' },
-        { value: '24', label: 'मेनू में व्यंजन' },
+        { value: '25', label: 'मेनू में व्यंजन' },
         { value: 'अरजन', label: 'अल बरशा साउथ, दुबई' },
       ],
       signatureEyebrow: 'ग्रिल से',
@@ -568,6 +596,13 @@ export const strings = {
       call: 'रेस्तरां को कॉल करें', whatsapp: 'WhatsApp पर ऑर्डर करें',
       whatsappMessage: 'नमस्ते Al Bait Al Soory, मैं {dish} ऑर्डर करना चाहूंगा। कृपया विवरण बताएं। धन्यवाद।',
       close: 'बंद करें',
+    },
+    detail: {
+      details: 'विवरण', nutrition: 'पोषण जानकारी', perPortion: 'प्रति पोर्शन अनुमानित मान',
+      calories: 'कैलोरी', protein: 'प्रोटीन', fat: 'वसा', carbs: 'कार्बोहाइड्रेट', grams: 'ग्रा', kcal: 'kcal',
+      ingredients: 'सामग्री', allergens: 'एलर्जेन', noAllergens: 'कोई सामान्य एलर्जेन सूचीबद्ध नहीं है',
+      allergenNote: 'पोषण और एलर्जेन जानकारी अनुमानित है। यदि आपको कोई एलर्जी है, तो ऑर्डर करने से पहले रेस्टोरेंट से संपर्क करें।',
+      downloadPdf: 'PDF मेनू डाउनलोड करें',
     },
     aboutPage: {
       eyebrow: 'हमारे बारे में', title: 'सीरियाई घर, अरजन के दिल में', storyEyebrow: 'हमारी कहानी',

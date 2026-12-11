@@ -4,18 +4,21 @@
 // Dish copy in English, Arabic, Russian and Hindi.
 
 export const categories = [
-  { id: 'grills', en: 'Grills', ar: 'المشويات', ru: 'Гриль', hi: 'ग्रिल' },
+  { id: 'charcoal-grills', en: 'Charcoal Grills', ar: 'مشويات على الفحم', ru: 'Гриль на углях', hi: 'चारकोल ग्रिल' },
   { id: 'sandwiches', en: 'Sandwiches', ar: 'السندويشات', ru: 'Сэндвичи', hi: 'सैंडविच' },
-  { id: 'mezze', en: 'Mezze & Salads', ar: 'المقبلات والسلطات', ru: 'Мезе и салаты', hi: 'मेज़े और सलाद' },
-  { id: 'sweets', en: 'Sweets & Juices', ar: 'الحلويات والعصائر', ru: 'Сладости и соки', hi: 'मिठाई और जूस' },
-  { id: 'family', en: 'Family', ar: 'وجبات عائلية', ru: 'Семейные блюда', hi: 'फैमिली' },
+  { id: 'salads', en: 'Salads', ar: 'السلطات', ru: 'Салаты', hi: 'सलाद' },
+  { id: 'cold-appetizers', en: 'Cold Appetizers', ar: 'مقبلات باردة', ru: 'Холодные закуски', hi: 'ठंडे स्टार्टर' },
+  { id: 'hot-appetizers', en: 'Hot Appetizers', ar: 'مقبلات ساخنة', ru: 'Горячие закуски', hi: 'गरम स्टार्टर' },
+  { id: 'family-combos', en: 'Family Combos', ar: 'وجبات عائلية', ru: 'Семейные комбо', hi: 'फैमिली कॉम्बो' },
+  { id: 'sweets', en: 'Sweets', ar: 'الحلويات', ru: 'Сладости', hi: 'मिठाई' },
+  { id: 'fresh-juices', en: 'Fresh Juices', ar: 'عصائر طازجة', ru: 'Свежие соки', hi: 'ताज़ा जूस' },
 ];
 
 export const menuItems = [
-  // ---- Grills ----
+  // ---- Charcoal Grills ----
   {
     id: 'mixed-grill-plate',
-    category: 'grills',
+    category: 'charcoal-grills',
     price: 88,
     tag: 'signature',
     en: { name: 'Mixed Grill Plate', desc: 'Kebab, shish tawook and meat tikka skewers with arayes, hummus, garlic cream, fries and bread.' },
@@ -25,7 +28,7 @@ export const menuItems = [
   },
   {
     id: 'meat-grill-plate',
-    category: 'grills',
+    category: 'charcoal-grills',
     price: 95,
     en: { name: 'Meat Grill Plate', desc: 'Two kebab skewers and a tikka skewer with arayes, onions, tomatoes, hummus and garlic cream.' },
     ar: { name: 'صحن مشاوي لحم', desc: 'سيخا كباب وسيخ تكة مع عرايس وبصل وطماطم وحمص وكريمة ثوم.' },
@@ -34,7 +37,7 @@ export const menuItems = [
   },
   {
     id: 'al-bait-syria-grills',
-    category: 'grills',
+    category: 'charcoal-grills',
     price: 115,
     tag: 'signature',
     en: { name: 'Al Bait Syria Grills Plate', desc: 'The house showcase: kebab, tikka, shish tawook, a lamb chop and arayes with all the trimmings.' },
@@ -44,7 +47,7 @@ export const menuItems = [
   },
   {
     id: 'meat-kebab-plate',
-    category: 'grills',
+    category: 'charcoal-grills',
     price: 82,
     en: { name: 'Meat Kebab Plate', desc: 'Three charcoal-kissed meat kebab skewers with hummus, garlic cream, fries and bread.' },
     ar: { name: 'صحن كباب لحم', desc: 'ثلاثة أسياخ كباب لحم على الفحم مع حمص وكريمة ثوم وبطاطس وخبز.' },
@@ -53,7 +56,7 @@ export const menuItems = [
   },
   {
     id: 'shish-tawook-plate',
-    category: 'grills',
+    category: 'charcoal-grills',
     price: 80,
     en: { name: 'Shish Tawook Plate', desc: 'Marinated chicken cubes grilled over charcoal, served with garlic cream, fries and pickles.' },
     ar: { name: 'صحن شيش طاووق', desc: 'مكعبات دجاج متبلة مشوية على الفحم، تقدم مع كريمة الثوم والبطاطس والمخلل.' },
@@ -62,7 +65,7 @@ export const menuItems = [
   },
   {
     id: 'khashkhash-kebab',
-    category: 'grills',
+    category: 'charcoal-grills',
     price: 90,
     en: { name: 'Khashkhash Kebab', desc: 'Double meat kebab over our special spiced khashkhash tomato sauce, with hummus and fries.' },
     ar: { name: 'كباب خشخاش', desc: 'كباب لحم مضاعف فوق صلصة الخشخاش الحارة الخاصة، مع حمص وبطاطس.' },
@@ -71,7 +74,7 @@ export const menuItems = [
   },
   {
     id: 'arayes-plate',
-    category: 'grills',
+    category: 'charcoal-grills',
     price: 77,
     en: { name: 'Arayes Plate', desc: 'Eight crisp triangles of spiced minced meat in toasted bread, with hummus and garlic cream.' },
     ar: { name: 'صحن عرايس', desc: 'ثماني قطع عرايس لحم مثلثة مقرمشة، تقدم مع الحمص وكريمة الثوم.' },
@@ -80,7 +83,7 @@ export const menuItems = [
   },
   {
     id: 'toshka-arayes',
-    category: 'grills',
+    category: 'charcoal-grills',
     price: 80,
     en: { name: 'Toshka Arayes', desc: 'Arayes topped with melted mozzarella, the cheesy upgrade, with hummus and fries.' },
     ar: { name: 'عرايس توشكا', desc: 'عرايس مغطاة بجبنة الموزاريلا الذائبة، تقدم مع الحمص والبطاطس.' },
@@ -89,7 +92,7 @@ export const menuItems = [
   },
   {
     id: 'lamb-chops',
-    category: 'grills',
+    category: 'charcoal-grills',
     price: 118,
     en: { name: 'Lamb Chops', desc: 'Four tender lamb chops from the charcoal grill, with hummus, garlic cream and fries.' },
     ar: { name: 'ريش غنم', desc: 'أربع قطع ريش غنم طرية من على الفحم، مع حمص وكريمة ثوم وبطاطس.' },
@@ -98,7 +101,7 @@ export const menuItems = [
   },
   {
     id: 'boneless-charcoal-chicken',
-    category: 'grills',
+    category: 'charcoal-grills',
     price: 78,
     en: { name: 'Boneless Charcoal Chicken', desc: 'Flame-grilled boneless chicken with hummus, garlic cream, fries, pickles and bread.' },
     ar: { name: 'دجاج مسحب على الفحم', desc: 'دجاج مسحب مشوي على اللهب مع حمص وكريمة ثوم وبطاطس ومخلل وخبز.' },
@@ -135,10 +138,10 @@ export const menuItems = [
     hi: { name: 'शिश ताऊक सैंडविच', desc: 'ग्रिल किया ताऊक गार्लिक क्रीम, फ्राइज़ और अचार के साथ, लपेटकर टोस्ट किया हुआ।' },
   },
 
-  // ---- Mezze and Salads ----
+  // ---- Salads, Cold and Hot Appetizers ----
   {
     id: 'arabic-salad',
-    category: 'mezze',
+    category: 'salads',
     price: 29,
     en: { name: 'Arabic Salad', desc: 'Finely chopped tomato, cucumber and herbs with a tangy lemon dressing.' },
     ar: { name: 'سلطة عربية', desc: 'طماطم وخيار وأعشاب مفرومة ناعماً مع صلصة الليمون المنعشة.' },
@@ -147,7 +150,7 @@ export const menuItems = [
   },
   {
     id: 'tabbouleh',
-    category: 'mezze',
+    category: 'salads',
     price: 29,
     en: { name: 'Tabbouleh', desc: 'Fresh parsley, mint, tomato and bulgur with olive oil and lemon.' },
     ar: { name: 'تبولة', desc: 'بقدونس ونعناع وطماطم وبرغل مع زيت الزيتون والليمون.' },
@@ -156,7 +159,7 @@ export const menuItems = [
   },
   {
     id: 'fattoush',
-    category: 'mezze',
+    category: 'salads',
     price: 29,
     en: { name: 'Fattoush', desc: 'Crisp greens and vegetables with sumac and crunchy toasted bread.' },
     ar: { name: 'فتوش', desc: 'خضار مقرمشة مع السماق وقطع الخبز المحمص.' },
@@ -165,7 +168,7 @@ export const menuItems = [
   },
   {
     id: 'hummus',
-    category: 'mezze',
+    category: 'cold-appetizers',
     price: 29,
     en: { name: 'Hummus', desc: 'Silky chickpea hummus served with warm bread and vegetables.' },
     ar: { name: 'حمص', desc: 'حمص ناعم يقدم مع الخبز الساخن والخضار.' },
@@ -174,7 +177,7 @@ export const menuItems = [
   },
   {
     id: 'garlic-cream',
-    category: 'mezze',
+    category: 'cold-appetizers',
     price: 26,
     en: { name: 'Garlic Cream', desc: 'Our whipped garlic cream, the essential partner for every grill.' },
     ar: { name: 'كريمة ثوم', desc: 'كريمة الثوم المخفوقة لدينا، الرفيق الأساسي لكل مشويات.' },
@@ -183,7 +186,7 @@ export const menuItems = [
   },
   {
     id: 'fried-kibbeh',
-    category: 'mezze',
+    category: 'hot-appetizers',
     price: 32,
     en: { name: 'Fried Kibbeh (6 pcs)', desc: 'Golden, crisp kibbeh shells filled with spiced minced meat and nuts.' },
     ar: { name: 'كبة مقلية (٦ قطع)', desc: 'أقراص كبة ذهبية مقرمشة محشوة باللحم المفروم المتبل والمكسرات.' },
@@ -191,7 +194,7 @@ export const menuItems = [
     hi: { name: 'फ्राइड किब्बेह (6 पीस)', desc: 'सुनहरी कुरकुरी किब्बेह, मसालेदार कीमे और मेवों से भरी हुई।' },
   },
 
-  // ---- Sweets and Juices ----
+  // ---- Sweets and Fresh Juices ----
   {
     id: 'kunafa-cheese',
     category: 'sweets',
@@ -213,7 +216,7 @@ export const menuItems = [
   },
   {
     id: 'orange-juice',
-    category: 'sweets',
+    category: 'fresh-juices',
     price: 34,
     en: { name: 'Fresh Orange Juice', desc: 'Freshly squeezed oranges, nothing added.' },
     ar: { name: 'عصير برتقال طازج', desc: 'برتقال يعصر طازجاً، دون أي إضافات.' },
@@ -222,7 +225,7 @@ export const menuItems = [
   },
   {
     id: 'pomegranate-juice',
-    category: 'sweets',
+    category: 'fresh-juices',
     price: 29,
     en: { name: 'Fresh Pomegranate Juice', desc: 'Ruby-red pomegranate, pressed to order.' },
     ar: { name: 'عصير رمان طازج', desc: 'رمان أحمر يعصر عند الطلب.' },
@@ -230,10 +233,10 @@ export const menuItems = [
     hi: { name: 'ताज़ा अनार का जूस', desc: 'लाल अनार, ऑर्डर पर निचोड़ा जाता है।' },
   },
 
-  // ---- Family ----
+  // ---- Family Combos ----
   {
     id: 'family-combo-4',
-    category: 'family',
+    category: 'family-combos',
     price: 310,
     en: { name: 'Family Combo for 4 Persons', desc: '1 kg mixed grill with spiced plate, fattoush, fried kibbeh, hummus, garlic cream, pickles, fries and bread.' },
     ar: { name: 'وجبة عائلية لأربعة أشخاص', desc: 'كيلو مشاوي مشكلة مع صحن متبل وفتوش وكبة مقلية وحمص وكريمة ثوم ومخلل وبطاطس وخبز.' },
@@ -242,7 +245,7 @@ export const menuItems = [
   },
   {
     id: 'family-combo-6',
-    category: 'family',
+    category: 'family-combos',
     price: 380,
     en: { name: 'Family Combo for 6 Persons', desc: '1 kg grills plus charcoal chicken, tabbouleh, fattoush, kibbeh, mutabal, fries and bread for the whole table.' },
     ar: { name: 'وجبة عائلية لستة أشخاص', desc: 'كيلو مشاوي مع دجاج على الفحم وتبولة وفتوش وكبة ومتبل وبطاطس وخبز لكل العائلة.' },
@@ -250,3 +253,209 @@ export const menuItems = [
     hi: { name: '6 लोगों के लिए फैमिली कॉम्बो', desc: '1 किलो ग्रिल के साथ चारकोल चिकन, तब्बूलेह, फ़त्तूश, किब्बेह, मुतब्बल, फ्राइज़ और ब्रेड पूरे टेबल के लिए।' },
   },
 ];
+
+// ---------------------------------------------------------------------------
+// Dish details: ingredients, nutrition and allergens.
+//
+// PLACEHOLDER DATA: the values below are plausible estimates modeled on
+// similar restaurant menus. Replace them with the exact menu details when
+// the restaurant provides them. Each dish in menuItems gets three extra
+// fields attached at the bottom of this file:
+//   ingredients: array of ingredient keys (labels in ingredientLabels)
+//   allergens:   array of allergen keys (labels in allergenLabels)
+//   nutrition:   { calories, protein, fat, carbs } approximate per portion,
+//                protein, fat and carbs in grams
+// To update a dish later, edit only its entry in dishDetails.
+// ---------------------------------------------------------------------------
+
+export const ingredientLabels = {
+  beef: { en: 'Beef', ar: 'لحم بقري', ru: 'Говядина', hi: 'बीफ़' },
+  lamb: { en: 'Lamb', ar: 'لحم غنم', ru: 'Баранина', hi: 'लैम्ब' },
+  chicken: { en: 'Chicken', ar: 'دجاج', ru: 'Курица', hi: 'चिकन' },
+  mincedMeat: { en: 'Minced meat', ar: 'لحم مفروم', ru: 'Фарш', hi: 'कीमा' },
+  bread: { en: 'Bread', ar: 'خبز', ru: 'Хлеб', hi: 'ब्रेड' },
+  fries: { en: 'Fries', ar: 'بطاطس مقلية', ru: 'Картофель фри', hi: 'फ्राइज़' },
+  hummus: { en: 'Hummus', ar: 'حمص', ru: 'Хумус', hi: 'हम्मस' },
+  garlicCream: { en: 'Garlic cream', ar: 'كريمة ثوم', ru: 'Чесночный крем', hi: 'गार्लिक क्रीम' },
+  chickpeas: { en: 'Chickpeas', ar: 'حمص حب', ru: 'Нут', hi: 'चना' },
+  tahini: { en: 'Tahini', ar: 'طحينة', ru: 'Тахини', hi: 'ताहिनी' },
+  garlic: { en: 'Garlic', ar: 'ثوم', ru: 'Чеснок', hi: 'लहसुन' },
+  lemon: { en: 'Lemon', ar: 'ليمون', ru: 'Лимон', hi: 'नींबू' },
+  oliveOil: { en: 'Olive oil', ar: 'زيت زيتون', ru: 'Оливковое масло', hi: 'जैतून तेल' },
+  tomato: { en: 'Tomato', ar: 'طماطم', ru: 'Томаты', hi: 'टमाटर' },
+  cucumber: { en: 'Cucumber', ar: 'خيار', ru: 'Огурец', hi: 'खीरा' },
+  onion: { en: 'Onion', ar: 'بصل', ru: 'Лук', hi: 'प्याज़' },
+  parsley: { en: 'Parsley', ar: 'بقدونس', ru: 'Петрушка', hi: 'अजमोद' },
+  mint: { en: 'Mint', ar: 'نعناع', ru: 'Мята', hi: 'पुदीना' },
+  bulgur: { en: 'Bulgur', ar: 'برغل', ru: 'Булгур', hi: 'बुलगुर' },
+  lettuce: { en: 'Lettuce and greens', ar: 'خس وخضار ورقية', ru: 'Салат и зелень', hi: 'सलाद पत्ता और हरी सब्ज़ियाँ' },
+  sumac: { en: 'Sumac', ar: 'سماق', ru: 'Сумах', hi: 'सुमाक' },
+  toastedBread: { en: 'Toasted bread', ar: 'خبز محمص', ru: 'Поджаренный хлеб', hi: 'टोस्टेड ब्रेड' },
+  pickles: { en: 'Pickles', ar: 'مخلل', ru: 'Соленья', hi: 'अचार' },
+  spices: { en: 'House spices', ar: 'بهارات الدار', ru: 'Фирменные специи', hi: 'घर के मसाले' },
+  yogurt: { en: 'Yogurt', ar: 'لبن', ru: 'Йогурт', hi: 'दही' },
+  mozzarella: { en: 'Mozzarella', ar: 'موزاريلا', ru: 'Моцарелла', hi: 'मोज़ेरेला' },
+  cheese: { en: 'Nabulsi cheese', ar: 'جبنة نابلسية', ru: 'Сыр набулси', hi: 'नाबुलसी चीज़' },
+  qushta: { en: 'Qushta cream', ar: 'قشطة', ru: 'Крем кушта', hi: 'कुश्ता क्रीम' },
+  kataifi: { en: 'Kataifi pastry', ar: 'عجينة الكنافة', ru: 'Тесто катаифи', hi: 'कताइफ़ी पेस्ट्री' },
+  pistachio: { en: 'Pistachio', ar: 'فستق', ru: 'Фисташки', hi: 'पिस्ता' },
+  syrup: { en: 'Sugar syrup', ar: 'قطر', ru: 'Сахарный сироп', hi: 'चीनी सिरप' },
+  ghee: { en: 'Ghee', ar: 'سمن', ru: 'Топлёное масло', hi: 'घी' },
+  orange: { en: 'Orange', ar: 'برتقال', ru: 'Апельсин', hi: 'संतरा' },
+  pomegranate: { en: 'Pomegranate', ar: 'رمان', ru: 'Гранат', hi: 'अनार' },
+  tomatoSauce: { en: 'Spiced tomato sauce', ar: 'صلصة طماطم متبلة', ru: 'Пряный томатный соус', hi: 'मसालेदार टमाटर सॉस' },
+  chili: { en: 'Chili', ar: 'فلفل حار', ru: 'Чили', hi: 'मिर्च' },
+  nuts: { en: 'Mixed nuts', ar: 'مكسرات مشكلة', ru: 'Орехи', hi: 'मेवे' },
+  eggWhite: { en: 'Egg white', ar: 'بياض البيض', ru: 'Яичный белок', hi: 'अंडे की सफ़ेदी' },
+  mutabal: { en: 'Mutabal', ar: 'متبل', ru: 'Мутабаль', hi: 'मुतब्बल' },
+  fattoush: { en: 'Fattoush', ar: 'فتوش', ru: 'Фаттуш', hi: 'फ़त्तूश' },
+  tabbouleh: { en: 'Tabbouleh', ar: 'تبولة', ru: 'Табуле', hi: 'तब्बूलेह' },
+  kibbeh: { en: 'Fried kibbeh', ar: 'كبة مقلية', ru: 'Жареная киббе', hi: 'फ्राइड किब्बेह' },
+};
+
+export const allergenLabels = {
+  gluten: { en: 'Gluten', ar: 'غلوتين', ru: 'Глютен', hi: 'ग्लूटेन' },
+  milk: { en: 'Milk', ar: 'حليب', ru: 'Молоко', hi: 'दूध' },
+  eggs: { en: 'Eggs', ar: 'بيض', ru: 'Яйца', hi: 'अंडे' },
+  sesame: { en: 'Sesame', ar: 'سمسم', ru: 'Кунжут', hi: 'तिल' },
+  treeNuts: { en: 'Tree nuts', ar: 'مكسرات', ru: 'Орехи', hi: 'मेवे' },
+  peanuts: { en: 'Peanuts', ar: 'فول سوداني', ru: 'Арахис', hi: 'मूंगफली' },
+  soy: { en: 'Soy', ar: 'صويا', ru: 'Соя', hi: 'सोया' },
+  mustard: { en: 'Mustard', ar: 'خردل', ru: 'Горчица', hi: 'सरसों' },
+};
+
+// Placeholder details per dish id. Nutrition is approximate per portion.
+const dishDetails = {
+  'mixed-grill-plate': {
+    ingredients: ['beef', 'chicken', 'mincedMeat', 'bread', 'hummus', 'garlicCream', 'fries', 'onion', 'tomato', 'spices'],
+    allergens: ['gluten', 'sesame', 'eggs'],
+    nutrition: { calories: 980, protein: 62, fat: 58, carbs: 48 },
+  },
+  'meat-grill-plate': {
+    ingredients: ['beef', 'lamb', 'bread', 'hummus', 'garlicCream', 'onion', 'tomato', 'spices'],
+    allergens: ['gluten', 'sesame', 'eggs'],
+    nutrition: { calories: 920, protein: 58, fat: 56, carbs: 44 },
+  },
+  'al-bait-syria-grills': {
+    ingredients: ['beef', 'chicken', 'lamb', 'mincedMeat', 'bread', 'hummus', 'garlicCream', 'fries', 'spices'],
+    allergens: ['gluten', 'sesame', 'eggs'],
+    nutrition: { calories: 1250, protein: 78, fat: 76, carbs: 58 },
+  },
+  'meat-kebab-plate': {
+    ingredients: ['beef', 'lamb', 'onion', 'parsley', 'bread', 'hummus', 'garlicCream', 'fries', 'spices'],
+    allergens: ['gluten', 'sesame', 'eggs'],
+    nutrition: { calories: 860, protein: 52, fat: 54, carbs: 42 },
+  },
+  'shish-tawook-plate': {
+    ingredients: ['chicken', 'yogurt', 'garlic', 'lemon', 'garlicCream', 'fries', 'pickles', 'bread', 'spices'],
+    allergens: ['gluten', 'milk', 'eggs'],
+    nutrition: { calories: 720, protein: 58, fat: 34, carbs: 44 },
+  },
+  'khashkhash-kebab': {
+    ingredients: ['beef', 'lamb', 'tomatoSauce', 'chili', 'onion', 'bread', 'hummus', 'fries', 'spices'],
+    allergens: ['gluten', 'sesame'],
+    nutrition: { calories: 940, protein: 55, fat: 58, carbs: 50 },
+  },
+  'arayes-plate': {
+    ingredients: ['mincedMeat', 'bread', 'onion', 'tomato', 'parsley', 'hummus', 'garlicCream', 'spices'],
+    allergens: ['gluten', 'sesame', 'eggs'],
+    nutrition: { calories: 780, protein: 38, fat: 42, carbs: 62 },
+  },
+  'toshka-arayes': {
+    ingredients: ['mincedMeat', 'bread', 'mozzarella', 'onion', 'tomato', 'hummus', 'fries', 'spices'],
+    allergens: ['gluten', 'milk', 'sesame'],
+    nutrition: { calories: 880, protein: 42, fat: 50, carbs: 66 },
+  },
+  'lamb-chops': {
+    ingredients: ['lamb', 'bread', 'hummus', 'garlicCream', 'fries', 'spices'],
+    allergens: ['gluten', 'sesame', 'eggs'],
+    nutrition: { calories: 890, protein: 56, fat: 60, carbs: 40 },
+  },
+  'boneless-charcoal-chicken': {
+    ingredients: ['chicken', 'garlic', 'lemon', 'bread', 'hummus', 'garlicCream', 'fries', 'pickles', 'spices'],
+    allergens: ['gluten', 'sesame', 'eggs'],
+    nutrition: { calories: 760, protein: 62, fat: 36, carbs: 46 },
+  },
+  'tikka-meat-sandwich': {
+    ingredients: ['beef', 'bread', 'tomato', 'parsley', 'pickles', 'fries', 'hummus', 'spices'],
+    allergens: ['gluten', 'sesame'],
+    nutrition: { calories: 620, protein: 34, fat: 28, carbs: 58 },
+  },
+  'meat-kebab-sandwich': {
+    ingredients: ['beef', 'bread', 'hummus', 'parsley', 'pickles', 'tomato', 'fries', 'spices'],
+    allergens: ['gluten', 'sesame'],
+    nutrition: { calories: 600, protein: 30, fat: 28, carbs: 60 },
+  },
+  'shish-tawook-sandwich': {
+    ingredients: ['chicken', 'bread', 'garlicCream', 'fries', 'pickles', 'spices'],
+    allergens: ['gluten', 'eggs'],
+    nutrition: { calories: 580, protein: 36, fat: 24, carbs: 56 },
+  },
+  'arabic-salad': {
+    ingredients: ['tomato', 'cucumber', 'onion', 'parsley', 'mint', 'lemon', 'oliveOil'],
+    allergens: [],
+    nutrition: { calories: 160, protein: 3, fat: 9, carbs: 14 },
+  },
+  tabbouleh: {
+    ingredients: ['parsley', 'mint', 'tomato', 'bulgur', 'onion', 'lemon', 'oliveOil'],
+    allergens: ['gluten'],
+    nutrition: { calories: 210, protein: 5, fat: 11, carbs: 24 },
+  },
+  fattoush: {
+    ingredients: ['lettuce', 'tomato', 'cucumber', 'sumac', 'toastedBread', 'lemon', 'oliveOil'],
+    allergens: ['gluten'],
+    nutrition: { calories: 240, protein: 5, fat: 12, carbs: 28 },
+  },
+  hummus: {
+    ingredients: ['chickpeas', 'tahini', 'lemon', 'garlic', 'oliveOil', 'bread'],
+    allergens: ['gluten', 'sesame'],
+    nutrition: { calories: 420, protein: 14, fat: 26, carbs: 32 },
+  },
+  'garlic-cream': {
+    ingredients: ['garlic', 'eggWhite', 'lemon', 'oliveOil'],
+    allergens: ['eggs'],
+    nutrition: { calories: 380, protein: 3, fat: 38, carbs: 6 },
+  },
+  'fried-kibbeh': {
+    ingredients: ['mincedMeat', 'bulgur', 'onion', 'nuts', 'spices'],
+    allergens: ['gluten', 'treeNuts'],
+    nutrition: { calories: 540, protein: 24, fat: 32, carbs: 36 },
+  },
+  'kunafa-cheese': {
+    ingredients: ['kataifi', 'cheese', 'ghee', 'pistachio', 'syrup'],
+    allergens: ['gluten', 'milk', 'treeNuts'],
+    nutrition: { calories: 620, protein: 16, fat: 34, carbs: 64 },
+  },
+  'kunafa-qushta': {
+    ingredients: ['kataifi', 'qushta', 'ghee', 'pistachio', 'syrup'],
+    allergens: ['gluten', 'milk', 'treeNuts'],
+    nutrition: { calories: 590, protein: 10, fat: 32, carbs: 68 },
+  },
+  'orange-juice': {
+    ingredients: ['orange'],
+    allergens: [],
+    nutrition: { calories: 180, protein: 3, fat: 1, carbs: 42 },
+  },
+  'pomegranate-juice': {
+    ingredients: ['pomegranate'],
+    allergens: [],
+    nutrition: { calories: 210, protein: 2, fat: 1, carbs: 50 },
+  },
+  'family-combo-4': {
+    ingredients: ['beef', 'chicken', 'lamb', 'fattoush', 'kibbeh', 'hummus', 'garlicCream', 'pickles', 'fries', 'bread'],
+    allergens: ['gluten', 'sesame', 'eggs', 'treeNuts'],
+    nutrition: { calories: 880, protein: 54, fat: 52, carbs: 58 },
+  },
+  'family-combo-6': {
+    ingredients: ['beef', 'chicken', 'lamb', 'tabbouleh', 'fattoush', 'kibbeh', 'mutabal', 'fries', 'bread'],
+    allergens: ['gluten', 'sesame', 'eggs', 'treeNuts'],
+    nutrition: { calories: 860, protein: 52, fat: 50, carbs: 56 },
+  },
+};
+
+for (const item of menuItems) {
+  const details = dishDetails[item.id] || { ingredients: [], allergens: [], nutrition: null };
+  item.ingredients = details.ingredients;
+  item.allergens = details.allergens;
+  item.nutrition = details.nutrition;
+}

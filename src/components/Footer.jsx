@@ -1,12 +1,15 @@
 import {
-  LogoMark,
   PhoneIcon,
   PinIcon,
   InstagramIcon,
   FacebookIcon,
   TikTokIcon,
+  LinkedInIcon,
+  YouTubeIcon,
   WhatsAppIcon,
+  DownloadIcon,
 } from './icons.jsx';
+import BrandLogo from './BrandLogo.jsx';
 import AggregatorLogo from './AggregatorLogo.jsx';
 import { routes } from './Header.jsx';
 import { aggregators, aggregatorHref, links } from '../i18n.js';
@@ -16,6 +19,8 @@ export default function Footer({ t, lang }) {
     { id: 'instagram', label: 'Instagram', href: links.instagram, Icon: InstagramIcon },
     { id: 'facebook', label: 'Facebook', href: links.facebook, Icon: FacebookIcon },
     { id: 'tiktok', label: 'TikTok', href: links.tiktok, Icon: TikTokIcon },
+    { id: 'linkedin', label: 'LinkedIn', href: links.linkedin, Icon: LinkedInIcon },
+    { id: 'youtube', label: 'YouTube', href: links.youtube, Icon: YouTubeIcon },
     { id: 'whatsapp', label: 'WhatsApp', href: links.whatsapp, Icon: WhatsAppIcon },
   ];
 
@@ -24,7 +29,7 @@ export default function Footer({ t, lang }) {
       <div className="container footer-grid">
         <div className="footer-brand">
           <a className="brand" href="#/" aria-label={t.brand}>
-            <LogoMark size={44} />
+            <BrandLogo size={48} />
             <span className="brand-text">
               <span className="brand-name">{t.brand}</span>
               <span className="brand-tag">{t.brandAr}</span>
@@ -89,6 +94,10 @@ export default function Footer({ t, lang }) {
           <h3>{t.footer.legalTitle}</h3>
           <a href="#/privacy">{t.nav.privacy}</a>
           <a href="#/faq">{t.nav.faq}</a>
+          {/* TODO: point to the real PDF menu file when provided. */}
+          <a href={links.pdfMenu}>
+            <DownloadIcon size={15} /> {t.detail.downloadPdf}
+          </a>
         </nav>
       </div>
       <div className="container footer-bottom">

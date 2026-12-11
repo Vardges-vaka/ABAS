@@ -12,7 +12,7 @@ import { menuItems } from '../data/menu.js';
 import { dishImages, siteImages } from '../data/images.js';
 import { links } from '../i18n.js';
 
-export default function Home({ t, lang, isOpen, onOrder }) {
+export default function Home({ t, lang, isOpen, onOrder, onDetails }) {
   const signature = menuItems.filter((i) => i.tag === 'signature');
   const extra = menuItems.find((i) => i.id === 'arayes-plate');
   const featured = [...signature, extra].filter(Boolean);
@@ -85,7 +85,7 @@ export default function Home({ t, lang, isOpen, onOrder }) {
           <p className="section-sub">{t.home.signatureSub}</p>
           <div className="dish-grid">
             {featured.map((item) => (
-              <DishCard key={item.id} item={item} lang={lang} t={t} onOrder={onOrder} />
+              <DishCard key={item.id} item={item} lang={lang} t={t} onOrder={onOrder} onDetails={onDetails} />
             ))}
           </div>
         </div>

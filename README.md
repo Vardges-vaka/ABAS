@@ -24,9 +24,13 @@ with working browser back/forward and a localized document title per page:
   signature dishes with Order buttons, story split with photo collage,
   reviews card, order section with aggregator logo buttons plus Call and
   WhatsApp, visit teaser with photo
-- `#/menu` Full menu with search across all four languages, category
-  filter chips, sort by featured, price or name, result count, clear
-  filters and an empty state; every dish has an Order button
+- `#/menu` Full menu grouped into category sections (Charcoal Grills,
+  Sandwiches, Salads, Cold Appetizers, Hot Appetizers, Family Combos,
+  Sweets, Fresh Juices) with headings and counts, search across all four
+  languages including ingredients, category filter chips, sort by
+  featured, price or name, result count, clear filters, an empty state
+  and a Download PDF menu button; every dish has Details and Order
+  buttons
 - `#/about` Restaurant story with photo collage, values cards, counters
   concept chips, gallery grid with hover zoom and caption overlays, and a
   closing order strip with aggregator logos
@@ -51,25 +55,46 @@ with working browser back/forward and a localized document title per page:
   they render crisply in both themes with no hotlinked logo files. They
   appear in the order modal, on the Home, About, Order and Visit pages,
   and in the footer.
-- **Menu search and filters**: search matches dish names and descriptions
-  in English, Arabic, Russian and Hindi at the same time, combined with
-  category chips and sorting, with a live result count.
+- **Menu search and filters**: search matches dish names, descriptions
+  and ingredients in English, Arabic, Russian and Hindi at the same
+  time, combined with category chips and sorting, with a live result
+  count. Dishes are grouped under category headings, and empty sections
+  hide while searching.
+- **Dish details**: tapping a dish photo, its name or the Details button
+  opens a dialog with the photo, description, price, a nutrition grid
+  (calories, protein, fat, carbs), the ingredient list, allergen chips
+  and the order options. Nutrition, ingredient and allergen data is
+  placeholder data for now, clearly marked in `src/data/menu.js`, ready
+  to replace with the exact menu details when provided.
+- **Download PDF menu**: the Menu page and footer link to a PDF menu.
+  The href is a `#` placeholder in `src/i18n.js` until the real PDF file
+  is provided.
+- **Brand logo**: the restaurant group logo is shown in the header and
+  footer in a rounded cream chip, and used as the favicon. Source:
+  https://www.albaitalsoorygrp.com/storage/logo/1786860521_53114.png
+  If the image fails to load, the drawn house mark is shown instead.
 - **Floating WhatsApp button**: a green circular button on every page,
   sitting above the mobile action bar on small screens, with a subtle
   pulse that respects reduced motion settings.
 - **Mobile action bar**: Call, Order and Directions shortcuts pinned to
   the bottom on small screens.
-- **Footer socials**: Instagram, Facebook, TikTok and WhatsApp icon
-  buttons, explore links, contact details, aggregator logo links, and a
-  legal column linking to the Privacy and FAQ pages.
+- **Footer socials**: Instagram, Facebook, TikTok, LinkedIn, YouTube
+  and WhatsApp icon buttons, explore links, contact details, aggregator
+  logo links, and a legal column linking to the Privacy and FAQ pages
+  and the PDF menu.
 
 ## Themes and languages
 
 - **Dark theme** (default): charcoal + warm gold + ember.
 - **Light theme**: warm ivory/cream, charcoal text, gold/ember accents.
   Toggle in the header (sun/moon); the choice persists in `localStorage`.
-- **Language select**: a proper select element in the header with flag
-  options for English, Arabic, Russian and Hindi. The choice persists in
+- **Language dropdown**: a custom dropdown in the header. The button
+  shows the current rectangular flag image, and the panel lists each
+  language with its flag image and name in its own script: English (UK
+  flag), Arabic (Saudi Arabia flag), Russian (Russia flag) and Hindi
+  (India flag). Flag images come from flagcdn.com, since flag emoji do
+  not render on Windows. The panel closes on outside click, Escape and
+  selection, and supports arrow keys. The choice persists in
   `localStorage`, sets the document language and direction, and updates
   the page title. Arabic is RTL; Russian headings use Playfair Display
   for Cyrillic, and Hindi uses Noto Sans Devanagari with Noto Serif
@@ -86,10 +111,14 @@ with working browser back/forward and a localized document title per page:
   site language is Arabic and their English pages otherwise; EatEasy
   links to the Arjan listing.
 - WhatsApp links use the restaurant phone number (wa.me/971508729057).
-- Instagram is linked as @albaitalsoorifst. The Facebook and TikTok
-  footer icons are placeholders: their hrefs are `#` in `src/i18n.js`
-  until the real profile URLs are confirmed, then only those two values
-  need replacing.
+- Instagram is linked as @albaitalsoorifst. The Facebook, TikTok,
+  LinkedIn and YouTube footer icons are placeholders: their hrefs are
+  `#` in `src/i18n.js` until the real profile URLs are confirmed, then
+  only those values need replacing. The PDF menu link is also a `#`
+  placeholder until the file is provided.
+- Ingredients, nutrition and allergens are placeholder estimates in
+  `src/data/menu.js` (see the `dishDetails` map), pending the exact
+  menu details from the restaurant.
 - The butchery/counters section on the About page is a design concept,
   labeled as such, to be confirmed with the restaurant.
 
@@ -136,12 +165,14 @@ photography when originals are available. Source pages:
 
 ```
 src/
-  App.jsx            routing, theme, language, open-now status, order modal
+  App.jsx            routing, theme, language, open-now status, modals
   i18n.js            EN/AR/RU/HI strings + external links
   styles.css         both themes via CSS variables
-  data/menu.js       categories, dishes, AED prices (EN/AR/RU/HI)
+  data/menu.js       categories, dishes, AED prices, placeholder
+                     ingredients, nutrition and allergens (EN/AR/RU/HI)
   data/images.js     photo URLs + source-page credits
   components/        Header, Footer, DishCard, SafeImage, PageHero,
-                     AggregatorLogo (with OrderOptions), OrderModal, icons
+                     AggregatorLogo (with OrderOptions), OrderModal,
+                     DishDetailModal, LanguageDropdown, BrandLogo, icons
   pages/             Home, Menu, About, Order, Visit, Privacy, Faq
 ```

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import OrderModal from './components/OrderModal.jsx';
+import DishDetailModal from './components/DishDetailModal.jsx';
 import Home from './pages/Home.jsx';
 import Menu from './pages/Menu.jsx';
 import About from './pages/About.jsx';
@@ -150,6 +151,7 @@ export default function App() {
   const [theme, setTheme] = useState(initialTheme);
   const [route, setRoute] = useState(routeFromHash);
   const [selectedDish, setSelectedDish] = useState(null);
+  const [detailDish, setDetailDish] = useState(null);
   const isOpen = useDubaiOpenStatus();
   const t = strings[lang];
 
@@ -157,6 +159,7 @@ export default function App() {
     const onHashChange = () => {
       setRoute(routeFromHash());
       setSelectedDish(null);
+      setDetailDish(null);
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
     window.addEventListener('hashchange', onHashChange);
@@ -188,7 +191,8 @@ export default function App() {
   useReveal([lang, route]);
 
   const closeModal = useCallback(() => setSelectedDish(null), []);
-  const pageProps = { t, lang, isOpen, onOrder: setSelectedDish };
+  const closeDetail = useCallback(() => setDetailDish(null), []);
+  const pageProps = { t, lang, isOpen, onOrder: setSelectedDish, onDetails: setDetailDish };
 
   return (
     <div className="app">
@@ -238,6 +242,10 @@ export default function App() {
 
       {selectedDish && (
         <OrderModal item={selectedDish} t={t} lang={lang} onClose={closeModal} />
+      )}
+
+      {detailDish && (
+        <DishDetailModal item={detailDish} t={t} lang={lang} onClose={closeDetail} />
       )}
     </div>
   );
