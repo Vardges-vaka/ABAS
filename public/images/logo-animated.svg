@@ -92,9 +92,8 @@
   </g>
 
   <!-- dots -->
-  <circle class="dot d1" cx="760" cy="655" r="22" fill="url(#yel)"/>
-  <circle class="dot d2" cx="718" cy="690" r="22" fill="url(#yel)"/>
-  <circle class="dot d3" cx="760" cy="720" r="22" fill="url(#yel)"/>
+  <circle class="dot d1" cx="792" cy="708" r="25" fill="url(#yel)"/>
+  <circle class="dot d2" cx="748" cy="746" r="25" fill="url(#yel)"/>
 
   <!-- hearts -->
   <path class="heart" transform="translate(-62 78)" fill="#e8231a" d="M975 112 C 935 82, 930 48, 955 40 C 968 36, 975 46, 978 54 C 982 44, 992 34, 1006 40 C 1030 52, 1014 86, 975 112 Z"/>

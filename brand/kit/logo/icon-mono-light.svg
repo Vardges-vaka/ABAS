@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="82 28 972 972" role="img" aria-label="Al Bait Al Soory logo"><title>Al Bait Al Soory</title><defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8231a"/>
+      <stop offset="0.55" stop-color="#f26a12"/>
+      <stop offset="1" stop-color="#f5d417"/>
+    </linearGradient>
+    <linearGradient id="ring2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f5d417"/>
+      <stop offset="1" stop-color="#e8231a"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff4a26"/>
+      <stop offset="1" stop-color="#d7140e"/>
+    </linearGradient>
+    <linearGradient id="yel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff04a"/>
+      <stop offset="1" stop-color="#e9c60c"/>
+    </linearGradient>
+  </defs><mask id="gap" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="1200"><rect width="1200" height="1200" fill="#fff"/><path d="M572 312 L 600 300 L 690 278 L 702 330 L 690 408 L 592 420 Z" fill="#000" stroke="#000" stroke-width="30"/></mask><path class="house" fill="none" stroke="#f5ecdc" stroke-width="46" stroke-linejoin="miter" d="M488 742 V420 H318 L640 168 L778 276 V188 H836 V322 L908 380"/><g class="swoosh">
+    <path d="M105 797 C 330 762, 640 742, 1030 818 C 1010 826, 990 828, 975 826 C 690 772, 400 780, 105 805 Z" fill="#f5ecdc"/>
+    <path d="M500 792 C 700 800, 850 830, 922 850 L 900 900 C 820 856, 700 818, 520 806 Z" fill="#f5ecdc"/>
+  </g><path d="M572 312 L 600 300 L 690 278 L 702 330 L 690 408 L 592 420 Z" fill="#f5ecdc"/><g mask="url(#gap)"><g class="s">
+    <path fill="#f5ecdc" d="
+      M 742 452
+      C 742 392, 690 360, 640 372
+      C 580 386, 560 440, 582 488
+      C 600 528, 650 548, 676 574
+      C 702 600, 702 640, 670 652
+      C 640 664, 612 644, 608 612
+      L 560 640
+      C 576 700, 640 726, 700 702
+      C 770 674, 780 600, 740 556
+      C 712 524, 664 508, 642 480
+      C 626 458, 634 428, 660 424
+      C 684 420, 698 438, 698 458
+      Z"/>
+  </g></g><circle class="dot d1" cx="792" cy="708" r="25" fill="#f5ecdc"/><circle class="dot d2" cx="748" cy="746" r="25" fill="#f5ecdc"/></svg>

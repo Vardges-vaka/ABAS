@@ -31,3 +31,4 @@ pnpm-debug.log*
 .claude/
 scrape/careem/images/
 build/
+Content/

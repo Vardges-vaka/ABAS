@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" role="img" aria-label="Al Bait Al Soory logo"><title>Al Bait Al Soory</title><defs>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e8231a"/>
+      <stop offset="0.55" stop-color="#f26a12"/>
+      <stop offset="1" stop-color="#f5d417"/>
+    </linearGradient>
+    <linearGradient id="ring2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f5d417"/>
+      <stop offset="1" stop-color="#e8231a"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff4a26"/>
+      <stop offset="1" stop-color="#d7140e"/>
+    </linearGradient>
+    <linearGradient id="yel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff04a"/>
+      <stop offset="1" stop-color="#e9c60c"/>
+    </linearGradient>
+  </defs><circle class="ring" fill="none" stroke-linecap="round" cx="600" cy="600" r="545" stroke="url(#ring)" stroke-width="14" transform="rotate(150 600 600)"/>
+  <circle class="ring r2" fill="none" stroke-linecap="round" cx="600" cy="600" r="518" stroke="url(#ring2)" stroke-width="9" transform="rotate(-30 600 600)"/><path class="house" fill="none" stroke="url(#red)" stroke-width="46" stroke-linejoin="miter" d="M488 742 V420 H318 L640 168 L778 276 V188 H836 V322 L908 380"/><g class="swoosh">
+    <path d="M105 797 C 330 762, 640 742, 1030 818 C 1010 826, 990 828, 975 826 C 690 772, 400 780, 105 805 Z" fill="url(#red)"/>
+    <path d="M500 792 C 700 800, 850 830, 922 850 L 900 900 C 820 856, 700 818, 520 806 Z" fill="url(#red)"/>
+  </g><g class="cup">
+    <path d="M572 312 L 600 300 L 690 278 L 702 330 L 690 408 L 592 420 Z" fill="url(#red)"/>
+    <ellipse cx="630" cy="290" rx="62" ry="20" fill="#ffb59a" transform="rotate(-14 630 290)"/>
+  </g><g class="s">
+    <path fill="url(#yel)" stroke="#b78f00" stroke-width="6" d="
+      M 742 452
+      C 742 392, 690 360, 640 372
+      C 580 386, 560 440, 582 488
+      C 600 528, 650 548, 676 574
+      C 702 600, 702 640, 670 652
+      C 640 664, 612 644, 608 612
+      L 560 640
+      C 576 700, 640 726, 700 702
+      C 770 674, 780 600, 740 556
+      C 712 524, 664 508, 642 480
+      C 626 458, 634 428, 660 424
+      C 684 420, 698 438, 698 458
+      Z"/>
+  </g><circle class="dot d1" cx="792" cy="708" r="25" fill="url(#yel)"/><circle class="dot d2" cx="748" cy="746" r="25" fill="url(#yel)"/><path class="heart" transform="translate(-62 78)" fill="#e8231a" d="M975 112 C 935 82, 930 48, 955 40 C 968 36, 975 46, 978 54 C 982 44, 992 34, 1006 40 C 1030 52, 1014 86, 975 112 Z"/><path class="heart h2" transform="translate(30 -66)" fill="#f5d417" d="M308 1150 C 270 1122, 264 1090, 288 1082 C 300 1078, 306 1088, 310 1096 C 314 1086, 324 1076, 338 1082 C 360 1094, 346 1126, 308 1150 Z"/></svg>

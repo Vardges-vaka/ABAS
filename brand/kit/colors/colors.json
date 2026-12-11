@@ -1,0 +1,165 @@
+{
+  "note": "CMYK values are a mathematical approximation. Ask the printer for a proof before a large print run.",
+  "colors": [
+    {
+      "name": "Charcoal",
+      "use": "Main background",
+      "hex": "#12100D",
+      "rgb": [
+        18,
+        16,
+        13
+      ],
+      "cmykApprox": [
+        0,
+        11,
+        28,
+        93
+      ]
+    },
+    {
+      "name": "Smoke",
+      "use": "Cards and panels",
+      "hex": "#1E1A15",
+      "rgb": [
+        30,
+        26,
+        21
+      ],
+      "cmykApprox": [
+        0,
+        13,
+        30,
+        88
+      ]
+    },
+    {
+      "name": "Ivory",
+      "use": "Text on dark",
+      "hex": "#F5ECDC",
+      "rgb": [
+        245,
+        236,
+        220
+      ],
+      "cmykApprox": [
+        0,
+        4,
+        10,
+        4
+      ]
+    },
+    {
+      "name": "Gold",
+      "use": "Headings, lines, name",
+      "hex": "#D9AB4E",
+      "rgb": [
+        217,
+        171,
+        78
+      ],
+      "cmykApprox": [
+        0,
+        21,
+        64,
+        15
+      ]
+    },
+    {
+      "name": "Light gold",
+      "use": "Highlights",
+      "hex": "#E8C476",
+      "rgb": [
+        232,
+        196,
+        118
+      ],
+      "cmykApprox": [
+        0,
+        16,
+        49,
+        9
+      ]
+    },
+    {
+      "name": "Ember red",
+      "use": "Buttons and labels",
+      "hex": "#C93B2A",
+      "rgb": [
+        201,
+        59,
+        42
+      ],
+      "cmykApprox": [
+        0,
+        71,
+        79,
+        21
+      ]
+    },
+    {
+      "name": "Ember bright",
+      "use": "Small accents on dark",
+      "hex": "#E0523D",
+      "rgb": [
+        224,
+        82,
+        61
+      ],
+      "cmykApprox": [
+        0,
+        63,
+        73,
+        12
+      ]
+    },
+    {
+      "name": "Logo red",
+      "use": "Logo only",
+      "hex": "#E8231A",
+      "rgb": [
+        232,
+        35,
+        26
+      ],
+      "cmykApprox": [
+        0,
+        85,
+        89,
+        9
+      ]
+    },
+    {
+      "name": "Logo orange",
+      "use": "Logo only",
+      "hex": "#F26A12",
+      "rgb": [
+        242,
+        106,
+        18
+      ],
+      "cmykApprox": [
+        0,
+        56,
+        93,
+        5
+      ]
+    },
+    {
+      "name": "Logo yellow",
+      "use": "Logo only",
+      "hex": "#F5D417",
+      "rgb": [
+        245,
+        212,
+        23
+      ],
+      "cmykApprox": [
+        0,
+        13,
+        91,
+        4
+      ]
+    }
+  ]
+}
