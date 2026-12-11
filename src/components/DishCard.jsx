@@ -26,7 +26,7 @@ export default function DishCard({ item, lang, t, onOrder, onDetails }) {
             </button>
           </h3>
           <span className="dish-price">
-            {t.common.currency} {item.price}
+            {item.price != null ? `${t.common.currency} ${item.price}` : t.common.priceBySize}
           </span>
         </div>
         {item.tag === 'signature' && (

@@ -1,0 +1,518 @@
+{
+  "source": "Careem, Albait Al Soory - Al Barsha South",
+  "scraped": "2026-12-11",
+  "items": [
+    {
+      "category": "Savings Meals",
+      "name": "Meal For One Person",
+      "description": "Served with a plate of fattoush, a can of cucumber with yogurt, a can of lentil soup and one soft drink",
+      "priceAED": 130,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/487edaa4db6a22c90cf8f5242e9ce5bd-1045329.jpg",
+      "localImage": "images/savings-meals__meal-for-one-person.jpg"
+    },
+    {
+      "category": "Savings Meals",
+      "name": "Value Meals For 3 Persons",
+      "description": "Meat kebab plate, shish tawook plate, meat brides plate, 1 fattoush salad, 3 lentil soup, 3 soft drinks and 1 cucumber with yogurt",
+      "priceAED": 282,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/8193ce45041d2de496b4339cd04799c7-1045329.jpg",
+      "localImage": "images/savings-meals__value-meals-for-3-persons.jpg"
+    },
+    {
+      "category": "Savings Meals",
+      "name": "Meals for 5 Persons",
+      "description": "1 Kilo of mixed grill, a plate of boneless chicken rice, 5 soft drinks, 2 fattoush salad, 2 cucumbers with yogurt served with hummus, garlic cream, pickled vegetables, bread and rice sauce",
+      "priceAED": 416,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/aa384237995176e913a25212ac62708f-1045329.jpg",
+      "localImage": "images/savings-meals__meals-for-5-persons.jpg"
+    },
+    {
+      "category": "Rice Savings Meals",
+      "name": "Value Meal For One Person",
+      "description": "",
+      "priceAED": 130,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/28f9a47054810e03435a9c89a44f5177-1045329.jpg",
+      "localImage": "images/rice-savings-meals__value-meal-for-one-person.jpg"
+    },
+    {
+      "category": "Rice Savings Meals",
+      "name": "Value Rice Meals For 3 Persons",
+      "description": "",
+      "priceAED": 308,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/8f630964c395384ff280a26cd7cad53b-1045329.jpg",
+      "localImage": "images/rice-savings-meals__value-rice-meals-for-3-persons.jpg"
+    },
+    {
+      "category": "Value Meals Mixed Grills",
+      "name": "Mixed Grills Value Meal",
+      "description": "Each plate is served with a plate of fattoush, cucumber with yogurt Small, one soft drink, lentil soup, appetizers of hummus, cream of garlic, pickled vegetables and bread",
+      "priceAED": null,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/8a69f325d981a16d766a1a16002a2c0a-1045329.jpg",
+      "localImage": "images/value-meals-mixed-grills__mixed-grills-value-meal.jpg"
+    },
+    {
+      "category": "Salads",
+      "name": "Arabic Salad",
+      "description": "Freshly chopped tomatoes, cucumbers, herbs, and zesty dressing for a light Middle Eastern delight",
+      "priceAED": 29,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/ArabicSalad-1045329.jpg",
+      "localImage": "images/salads__arabic-salad.jpg"
+    },
+    {
+      "category": "Salads",
+      "name": "Tabbouleh",
+      "description": "Zesty Levantine salad with parsley, mint, tomatoes, and bulgur, dressed in olive oil and lemon juice",
+      "priceAED": 29,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/Tabbouleh-1045329.jpg",
+      "localImage": "images/salads__tabbouleh.jpg"
+    },
+    {
+      "category": "Salads",
+      "name": "Fattoush",
+      "description": "Middle Eastern salad with fresh veggies, and herbs, offering a delightful mix of flavors",
+      "priceAED": 29,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/Fattoush-1045329.jpg",
+      "localImage": "images/salads__fattoush.jpg"
+    },
+    {
+      "category": "Salads",
+      "name": "Arugula Salad",
+      "description": "",
+      "priceAED": 29,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/UntitledCatalog00120_1-1045329.jpg",
+      "localImage": "images/salads__arugula-salad.jpg"
+    },
+    {
+      "category": "Salads",
+      "name": "Cucumber with Yoghurt",
+      "description": "",
+      "priceAED": 29,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/CucumberWithYogurt-1045329.jpg",
+      "localImage": "images/salads__cucumber-with-yoghurt.jpg"
+    },
+    {
+      "category": "Soups",
+      "name": "Lentil Soup",
+      "description": "Served with fried bread",
+      "priceAED": null,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/LentilSoup-1045329.jpg",
+      "localImage": "images/soups__lentil-soup.jpg"
+    },
+    {
+      "category": "Cold Appetizers",
+      "name": "Garlic Cream",
+      "description": "",
+      "priceAED": 26,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/GarlicSause-1045329.jpg",
+      "localImage": "images/cold-appetizers__garlic-cream.jpg"
+    },
+    {
+      "category": "Cold Appetizers",
+      "name": "Hummus Beiruti",
+      "description": "Served with bread vegetables",
+      "priceAED": 29,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/BeirutiHummus-1045329.jpg",
+      "localImage": "images/cold-appetizers__hummus-beiruti.jpg"
+    },
+    {
+      "category": "Cold Appetizers",
+      "name": "Mutabal",
+      "description": "Served with bread vegetables",
+      "priceAED": 29,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/mutabbal-1045329.jpg",
+      "localImage": "images/cold-appetizers__mutabal.jpg"
+    },
+    {
+      "category": "Cold Appetizers",
+      "name": "Baba Ghanush",
+      "description": "Served with bread vegetables",
+      "priceAED": 29,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/babaghanouj-1045329.jpg",
+      "localImage": "images/cold-appetizers__baba-ghanush.jpg"
+    },
+    {
+      "category": "Cold Appetizers",
+      "name": "Pickled",
+      "description": "",
+      "priceAED": 26,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/MixedPickles-1045329.jpg",
+      "localImage": "images/cold-appetizers__pickled.jpg"
+    },
+    {
+      "category": "Cold Appetizers",
+      "name": "Hummus",
+      "description": "Served with Bread Vegetables",
+      "priceAED": 29,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/hummus-1045329.jpg",
+      "localImage": "images/cold-appetizers__hummus.jpg"
+    },
+    {
+      "category": "Hot Appetizers",
+      "name": "Fried Kibbeh (6 pcs)",
+      "description": "",
+      "priceAED": 32,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/FiedKibbeh-1045329.jpg",
+      "localImage": "images/hot-appetizers__fried-kibbeh-6-pcs.jpg"
+    },
+    {
+      "category": "Hot Appetizers",
+      "name": "Potato Plate",
+      "description": "Served with garlic , ketchup",
+      "priceAED": 30,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/FriedPotatoes-1045329.jpg",
+      "localImage": "images/hot-appetizers__potato-plate.jpg"
+    },
+    {
+      "category": "Fresh juice",
+      "name": "orange juice",
+      "description": "Fresh zucchini stuffed with meat and walnuts and topped with cooked yogurt",
+      "priceAED": 34,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/46eff7434a6d50c0c380b1e88c0e4267-1045329.jpg",
+      "localImage": "images/fresh-juice__orange-juice.jpg"
+    },
+    {
+      "category": "Fresh juice",
+      "name": "Mango juice",
+      "description": "",
+      "priceAED": 34,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/5dcef1d1f436189647d62bbf36e4a083-1045329.jpg",
+      "localImage": "images/fresh-juice__mango-juice.jpg"
+    },
+    {
+      "category": "Fresh juice",
+      "name": "Pomegranate juice",
+      "description": "",
+      "priceAED": 29,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/4705c9ba01a50aa1810e7907135a5c97-1045329.jpg",
+      "localImage": "images/fresh-juice__pomegranate-juice.jpg"
+    },
+    {
+      "category": "Fresh juice",
+      "name": "Mandarin juice",
+      "description": "Fried kibbeh cooked with yogurt and topped with delicious spices mixture",
+      "priceAED": 29,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/54bf1ebe830a2f83706308e76998ffa1-1045329.jpg",
+      "localImage": "images/fresh-juice__mandarin-juice.jpg"
+    },
+    {
+      "category": "Rice Meals",
+      "name": "Shish Tawook Rice Meal",
+      "description": "",
+      "priceAED": 74,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/ShishTawookmeal-1045329.jpg",
+      "localImage": "images/rice-meals__shish-tawook-rice-meal.jpg"
+    },
+    {
+      "category": "Rice Meals",
+      "name": "Meat Kebab Rice Meal",
+      "description": "",
+      "priceAED": 74,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/Meatkebabmeal-1045329.jpg",
+      "localImage": "images/rice-meals__meat-kebab-rice-meal.jpg"
+    },
+    {
+      "category": "Rice Meals",
+      "name": "Boneless chicken meal",
+      "description": "",
+      "priceAED": 74,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/Pulledchickenmeal-1045329.jpg",
+      "localImage": "images/rice-meals__boneless-chicken-meal.jpg"
+    },
+    {
+      "category": "Grills Plate",
+      "name": "Mixed Grill Plate",
+      "description": "",
+      "priceAED": 88,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/85fd55772384d93bb3d5dee84c94ed5d-1045329.jpg",
+      "localImage": "images/grills-plate__mixed-grill-plate.jpg"
+    },
+    {
+      "category": "Grills Plate",
+      "name": "Meat Grill Plate Only",
+      "description": "",
+      "priceAED": 95,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/UntitledSession00077-1045329.jpg",
+      "localImage": "images/grills-plate__meat-grill-plate-only.jpg"
+    },
+    {
+      "category": "Grills Plate",
+      "name": "Al Bait Syria Grills Plate",
+      "description": "",
+      "priceAED": 115,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/440aa18869dcb5074c3bb438c642eb28-1045329.jpg",
+      "localImage": "images/grills-plate__al-bait-syria-grills-plate.jpg"
+    },
+    {
+      "category": "Grills Plate",
+      "name": "Tikka Meat Plate",
+      "description": "",
+      "priceAED": 95,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/4713c29441b5e565b67f02911cbe0ef5-1045329.jpg",
+      "localImage": "images/grills-plate__tikka-meat-plate.jpg"
+    },
+    {
+      "category": "Grills Plate",
+      "name": "Meat Kebab Plate",
+      "description": "",
+      "priceAED": 82,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/3d83a036d62ce7d931f40e6ddf77952b-1045329.jpg",
+      "localImage": "images/grills-plate__meat-kebab-plate.jpg"
+    },
+    {
+      "category": "Grills Plate",
+      "name": "Shish Tawook Plate",
+      "description": "",
+      "priceAED": 80,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/0651133d3c8c7d52c16f6d9f69f7f20c-1045329.jpg",
+      "localImage": "images/grills-plate__shish-tawook-plate.jpg"
+    },
+    {
+      "category": "Grills Plate",
+      "name": "Khashkhash Kebab Plate",
+      "description": "",
+      "priceAED": 90,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/05ADCB4A-E96C-4DC6-868E-F92F0ADE7FC2-1045329.png",
+      "localImage": "images/grills-plate__khashkhash-kebab-plate.png"
+    },
+    {
+      "category": "Grills Plate",
+      "name": "Arayes Plate",
+      "description": "8 pieces of triangular meat arayes served with hummus, garlic cream, potato, bread, vegetables",
+      "priceAED": 77,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/6702aa533fd91624daa0e21207d70fea-1045329.jpg",
+      "localImage": "images/grills-plate__arayes-plate.jpg"
+    },
+    {
+      "category": "Grills Plate",
+      "name": "Toshka Arayes Plate",
+      "description": "",
+      "priceAED": 80,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/5c1bff1170220e6bbbc7318e740b76c8-1045329.jpg",
+      "localImage": "images/grills-plate__toshka-arayes-plate.jpg"
+    },
+    {
+      "category": "Grills Plate",
+      "name": "Lamb Chops",
+      "description": "4 pieces of lamb chops served with hummus, garlic cream, potato, bread, vegetables",
+      "priceAED": 118,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/IMG_7695-1045329-1049016.jpg",
+      "localImage": "images/grills-plate__lamb-chops.jpg"
+    },
+    {
+      "category": "Grills Plate",
+      "name": "Boneless chicken charcoal",
+      "description": "",
+      "priceAED": 78,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/UntitledCatalog00189-1045329.jpg",
+      "localImage": "images/grills-plate__boneless-chicken-charcoal.jpg"
+    },
+    {
+      "category": "Grills by KG",
+      "name": "Mixed Grill",
+      "description": "1/2 kg: 2 kebab skewers, 1 meat tikka skewer, 1 shish tawook skewer, 4 pieces of arayes, served with hummus, pickled vegetables, hot garlic cream, potato, bread",
+      "priceAED": null,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/30e42009a0070fe246fdf614dc72e2f7-1045329.jpg",
+      "localImage": "images/grills-by-kg__mixed-grill.jpg"
+    },
+    {
+      "category": "Grills by KG",
+      "name": "Mixed Meat Grill",
+      "description": "1/2 kg: 2 kebab skewers, 2 tikka meat skewers, 4 pieces of arayes, onion, tomato, served with hummus, pickled vegetables, hot garlic cream, potato, bread",
+      "priceAED": null,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/5884762f9d793741bf07e69a87ddb540-1045329.jpg",
+      "localImage": "images/grills-by-kg__mixed-meat-grill.jpg"
+    },
+    {
+      "category": "Grills by KG",
+      "name": "Al Bait Syria Grill",
+      "description": "1/2 kg: 2 kebab skewers, 1 shish tawook skewer, 1 tikka meat skewer, 2 pieces of chops, 4 pieces of arayes, onion, tomato, served with hummus, pickled vegetables, hot garlic cream, potato, bread",
+      "priceAED": null,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/f90403bc711e3362cf38b5ae7f0b9a23-1045329.jpg",
+      "localImage": "images/grills-by-kg__al-bait-syria-grill.jpg"
+    },
+    {
+      "category": "Grills by KG",
+      "name": "Meat Tikka",
+      "description": "1/2 kg: 4 skewers of meat tikka, onion, tomato, served with hummus, pickled vegetables, hot garlic cream, potato, bread",
+      "priceAED": null,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/5acc4b7b8aac42b1c47427b7a1a0fdb1-1045329.jpg",
+      "localImage": "images/grills-by-kg__meat-tikka.jpg"
+    },
+    {
+      "category": "Grills by KG",
+      "name": "Meat Kebab",
+      "description": "1/2 kg: 4 kebab skewers, 1 regular skewer, onion, tomato, served with hummus, pickled vegetables, hot garlic cream, potato, bread",
+      "priceAED": null,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/9622fd4f2709c3450a92843ce9fe6181-1045329.jpg",
+      "localImage": "images/grills-by-kg__meat-kebab.jpg"
+    },
+    {
+      "category": "Grills by KG",
+      "name": "Khashkhash Kebab",
+      "description": "1/2 kg: 4 kebab skewers, 1 regular kebab skewer, onion, served with hummus, pickled vegetables, hot garlic cream, potato, bread",
+      "priceAED": null,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/DCE88E5E-9AC9-4594-BC79-6FAB2F2D9896-1045329.png",
+      "localImage": "images/grills-by-kg__khashkhash-kebab.png"
+    },
+    {
+      "category": "Grills by KG",
+      "name": "Shish Tawok",
+      "description": "1/2 kilo served with hummus, pickled vegetables, hot garlic cream, fries, bread",
+      "priceAED": null,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/76ce2c609d6bdadb1b4f4daa8527865a-1045329.jpg",
+      "localImage": "images/grills-by-kg__shish-tawok.jpg"
+    },
+    {
+      "category": "Grills by KG",
+      "name": "Meat Arays",
+      "description": "1/2 kilo served with hummus, pickled vegetables, hot garlic cream, fries, bread",
+      "priceAED": null,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/d13eb1f51a679cbc81caa857b573db3c-1045329.jpg",
+      "localImage": "images/grills-by-kg__meat-arays.jpg"
+    },
+    {
+      "category": "Grills by KG",
+      "name": "Toshka Arays",
+      "description": "1/2 kilo served with hummus, pickled vegetables, hot garlic cream, fries, bread",
+      "priceAED": null,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/1b30ba13039f957967be34d388367d06-1045329.jpg",
+      "localImage": "images/grills-by-kg__toshka-arays.jpg"
+    },
+    {
+      "category": "Grills by KG",
+      "name": "Lamb Chops",
+      "description": "1/2 kilo served with hummus, pickled vegetables, garlic cream, fries and bread",
+      "priceAED": null,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/IMG_7694-1045329-1049016.jpg",
+      "localImage": "images/grills-by-kg__lamb-chops.jpg"
+    },
+    {
+      "category": "Grills by KG",
+      "name": "Charcoal boneless chicken",
+      "description": "",
+      "priceAED": 100,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/UntitledCatalog00186-1045329.jpg",
+      "localImage": "images/grills-by-kg__charcoal-boneless-chicken.jpg"
+    },
+    {
+      "category": "Sweets",
+      "name": "Nabulsi Kunafa with Cheese",
+      "description": "",
+      "priceAED": 35,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/3363a4fd4ac7b38a77275b09e960d45b-1045329.jpg",
+      "localImage": "images/sweets__nabulsi-kunafa-with-cheese.jpg"
+    },
+    {
+      "category": "Sweets",
+      "name": "Nabulsi Kunafa with Qushta",
+      "description": "",
+      "priceAED": 35,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/3363a4fd4ac7b38a77275b09e960d45b-1045329.jpg",
+      "localImage": "images/sweets__nabulsi-kunafa-with-qushta.jpg"
+    },
+    {
+      "category": "Family Grills",
+      "name": "Combo Grills for (4 Persons)",
+      "description": "",
+      "priceAED": 310,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/A79ED7DE-DB5F-4FC1-ACC1-DD1DAABA5DF9-1045329-1049016.jpeg",
+      "localImage": "images/family-grills__combo-grills-for-4-persons.jpeg"
+    },
+    {
+      "category": "Family Grills",
+      "name": "Combo Grills for (6 Persons)",
+      "description": "",
+      "priceAED": 380,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/CA818B80-F7D9-4D68-8BBD-386830A479E4-1045329-1049016.jpeg",
+      "localImage": "images/family-grills__combo-grills-for-6-persons.jpeg"
+    },
+    {
+      "category": "Combos",
+      "name": "Combo 13 people",
+      "description": "A set serves 13 people. 2 kilos of grills, toshka brides dish, 2 boneless chicken meals with rice, 2 tabbouleh, 2 fattoush, 2 hummus, 2 mutabbbal, 2 fried kibbeh, 1 plate of potatoes, 2 cucumbers with milk, 3 hospitality soup, served with hummus, creamy garlic bread, vegetables and hot garlic cream",
+      "priceAED": 900,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/9D85B2C3-AA6C-4ED8-9A60-B9B248F2B350-1045329.jpeg",
+      "localImage": "images/combos__combo-13-people.jpeg"
+    },
+    {
+      "category": "Sandwiches",
+      "name": "Tikka Meat Sandwich",
+      "description": "",
+      "priceAED": 35,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/db137f5f0a89b014341e9b566e0434ab-1045329-1049016.jpg",
+      "localImage": "images/sandwiches__tikka-meat-sandwich.jpg"
+    },
+    {
+      "category": "Sandwiches",
+      "name": "Meat Kebab Sandwich",
+      "description": "",
+      "priceAED": 30,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/41799219a359cf97355e7434b380f06d-1045329-1049016.jpg",
+      "localImage": "images/sandwiches__meat-kebab-sandwich.jpg"
+    },
+    {
+      "category": "Sandwiches",
+      "name": "Shish Tawook Sandwich",
+      "description": "",
+      "priceAED": 30,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/003bc3b9ecf4a91797becd54120ac7dd-1045329-1049016.jpg",
+      "localImage": "images/sandwiches__shish-tawook-sandwich.jpg"
+    },
+    {
+      "category": "Drinks",
+      "name": "7 Up",
+      "description": "",
+      "priceAED": 8,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/2af47289cb4a1c8f3d1e581816e398d0-1045329-1049016.jpg",
+      "localImage": "images/drinks__7-up.jpg"
+    },
+    {
+      "category": "Drinks",
+      "name": "Pepsi Diet",
+      "description": "",
+      "priceAED": 9,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/PepsiDiet2-1049016.jpg",
+      "localImage": "images/drinks__pepsi-diet.jpg"
+    },
+    {
+      "category": "Drinks",
+      "name": "7 Up Free",
+      "description": "",
+      "priceAED": 9,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/7UpDiet2-1049016.jpg",
+      "localImage": "images/drinks__7-up-free.jpg"
+    },
+    {
+      "category": "Drinks",
+      "name": "Pepsi",
+      "description": "",
+      "priceAED": 8,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/9AB533F9-2AD9-49B3-9816-9647B34EE410-1045329.jpeg",
+      "localImage": "images/drinks__pepsi.jpeg"
+    },
+    {
+      "category": "Drinks",
+      "name": "Mirinda",
+      "description": "",
+      "priceAED": 8,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/0D7F0CFC-530B-4707-9A8C-2CB127ECF302-1045329-1049016.jpg",
+      "localImage": "images/drinks__mirinda.jpg"
+    },
+    {
+      "category": "Drinks",
+      "name": "Ayran Laban",
+      "description": "",
+      "priceAED": 14,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/E2D2490C-7A27-427E-AAD0-8C07D20EB0B4-1045329-1049016.jpg",
+      "localImage": "images/drinks__ayran-laban.jpg"
+    },
+    {
+      "category": "Drinks",
+      "name": "Water",
+      "description": "Refreshing mineral water",
+      "priceAED": 6,
+      "image": "https://careem-catalog-media.media.careem.com/catalogs/5679968ad6843b7d1edd7ee423d01a52-1045329-1049016.png",
+      "localImage": "images/drinks__water.png"
+    }
+  ]
+}

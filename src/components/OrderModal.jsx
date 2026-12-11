@@ -46,7 +46,7 @@ export default function OrderModal({ item, t, lang, onClose }) {
           <div className="dish-head">
             <h2>{copy.name}</h2>
             <span className="dish-price modal-price">
-              {t.common.currency} {item.price}
+              {item.price != null ? `${t.common.currency} ${item.price}` : t.common.priceBySize}
             </span>
           </div>
           {item.tag === 'signature' && (

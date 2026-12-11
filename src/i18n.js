@@ -13,7 +13,7 @@ export const links = {
   youtube: '#',
   // TODO: replace with the real PDF menu URL when the file is provided.
   pdfMenu: '#',
-  logo: 'https://www.albaitalsoorygrp.com/storage/logo/1786860521_53114.png',
+  logo: '/images/logo-animated.svg',
   directions: 'https://maps.app.goo.gl/g9iTmW88bJPm8x2x6?g_st=ic',
   mapEmbed: 'https://www.google.com/maps?q=25.0676461,55.234321&z=16&output=embed',
   careem: {
@@ -62,7 +62,7 @@ export const strings = {
       openNow: 'Open now', closedNow: 'Closed now', hoursShort: 'Daily, 1:00 PM to 1:00 AM',
       rating: '4.6 stars from 101 Google reviews', location: 'Arjan, Al Barsha South, Dubai',
       orderCta: 'Order now', menuCta: 'View the menu', visitCta: 'Plan your visit', aboutCta: 'Our story',
-      signature: 'Signature', currency: 'AED', callUs: 'Call us', directions: 'Get directions',
+      signature: 'Signature', priceBySize: 'Price by size', tbc: 'TBC', currency: 'AED', callUs: 'Call us', directions: 'Get directions',
       order: 'Order', whatsapp: 'WhatsApp', whatsappChat: 'Chat on WhatsApp', call: 'Call', close: 'Close', followUs: 'Follow us',
     },
     home: {
@@ -222,7 +222,7 @@ export const strings = {
       openNow: 'مفتوح الآن', closedNow: 'مغلق الآن', hoursShort: 'يومياً، من 1:00 ظهراً إلى 1:00 بعد منتصف الليل',
       rating: '4.6 نجوم من 101 تقييم على Google', location: 'أرجان، البرشاء جنوب، دبي',
       orderCta: 'اطلب الآن', menuCta: 'تصفح القائمة', visitCta: 'خطط لزيارتك', aboutCta: 'قصتنا',
-      signature: 'طبق مميز', currency: 'درهم', callUs: 'اتصل بنا', directions: 'احصل على الاتجاهات',
+      signature: 'طبق مميز', priceBySize: 'السعر حسب الحجم', tbc: 'قريباً', currency: 'درهم', callUs: 'اتصل بنا', directions: 'احصل على الاتجاهات',
       order: 'اطلب', whatsapp: 'WhatsApp', whatsappChat: 'تحدث عبر WhatsApp', call: 'اتصال', close: 'إغلاق', followUs: 'تابعنا',
     },
     home: {
@@ -382,7 +382,7 @@ export const strings = {
       openNow: 'Сейчас открыто', closedNow: 'Сейчас закрыто', hoursShort: 'Ежедневно с 13:00 до 01:00',
       rating: '4,6 звезды по 101 отзыву в Google', location: 'Arjan, Al Barsha South, Дубай',
       orderCta: 'Заказать', menuCta: 'Смотреть меню', visitCta: 'Как нас найти', aboutCta: 'Наша история',
-      signature: 'Фирменное', currency: 'AED', callUs: 'Позвонить нам', directions: 'Построить маршрут',
+      signature: 'Фирменное', priceBySize: 'Цена по размеру', tbc: 'Уточняется', currency: 'AED', callUs: 'Позвонить нам', directions: 'Построить маршрут',
       order: 'Заказать', whatsapp: 'WhatsApp', whatsappChat: 'Написать в WhatsApp', call: 'Позвонить', close: 'Закрыть', followUs: 'Мы в соцсетях',
     },
     home: {
@@ -542,7 +542,7 @@ export const strings = {
       openNow: 'अभी खुला है', closedNow: 'अभी बंद है', hoursShort: 'रोज़, दोपहर 1:00 बजे से रात 1:00 बजे तक',
       rating: '101 Google समीक्षाओं से 4.6 स्टार', location: 'अरजन, अल बरशा साउथ, दुबई',
       orderCta: 'अभी ऑर्डर करें', menuCta: 'मेनू देखें', visitCta: 'अपनी यात्रा की योजना बनाएं', aboutCta: 'हमारी कहानी',
-      signature: 'खास', currency: 'AED', callUs: 'हमें कॉल करें', directions: 'दिशा निर्देश पाएं',
+      signature: 'खास', priceBySize: 'आकार के अनुसार कीमत', tbc: 'जल्द', currency: 'AED', callUs: 'हमें कॉल करें', directions: 'दिशा निर्देश पाएं',
       order: 'ऑर्डर', whatsapp: 'WhatsApp', whatsappChat: 'WhatsApp पर चैट करें', call: 'कॉल', close: 'बंद करें', followUs: 'हमें फ़ॉलो करें',
     },
     home: {

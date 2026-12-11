@@ -26,12 +26,13 @@ export default function DishDetailModal({ item, t, lang, onClose }) {
     };
   }, [onClose]);
 
+  const n = (v, unit) => (v == null ? t.common.tbc : `${v} ${unit}`);
   const nutritionCells = nutrition
     ? [
-        { label: t.detail.calories, value: `${nutrition.calories} ${t.detail.kcal}` },
-        { label: t.detail.protein, value: `${nutrition.protein} ${t.detail.grams}` },
-        { label: t.detail.fat, value: `${nutrition.fat} ${t.detail.grams}` },
-        { label: t.detail.carbs, value: `${nutrition.carbs} ${t.detail.grams}` },
+        { label: t.detail.calories, value: n(nutrition.calories, t.detail.kcal) },
+        { label: t.detail.protein, value: n(nutrition.protein, t.detail.grams) },
+        { label: t.detail.fat, value: n(nutrition.fat, t.detail.grams) },
+        { label: t.detail.carbs, value: n(nutrition.carbs, t.detail.grams) },
       ]
     : [];
 
@@ -62,7 +63,7 @@ export default function DishDetailModal({ item, t, lang, onClose }) {
           <div className="dish-head">
             <h2>{copy.name}</h2>
             <span className="dish-price modal-price">
-              {t.common.currency} {item.price}
+              {item.price != null ? `${t.common.currency} ${item.price}` : t.common.priceBySize}
             </span>
           </div>
           {item.tag === 'signature' && (
