@@ -1,19 +1,39 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Header from './components/Header.jsx';
-import Hero from './components/Hero.jsx';
-import Signature from './components/Signature.jsx';
-import MenuSection from './components/MenuSection.jsx';
-import OrderSection from './components/OrderSection.jsx';
-import VisitSection from './components/VisitSection.jsx';
 import Footer from './components/Footer.jsx';
-import CartDrawer from './components/CartDrawer.jsx';
-import { BasketIcon, PhoneIcon, PinIcon } from './components/icons.jsx';
+import Home from './pages/Home.jsx';
+import Menu from './pages/Menu.jsx';
+import About from './pages/About.jsx';
+import Order from './pages/Order.jsx';
+import Visit from './pages/Visit.jsx';
+import { PhoneIcon, FlameIcon, PinIcon } from './components/icons.jsx';
 import { links, strings } from './i18n.js';
+
+const pageTitles = {
+  en: {
+    home: 'Al Bait Al Soory | مطعم البيت السوري — Arjan, Dubai',
+    menu: 'Menu — Al Bait Al Soory, Arjan Dubai',
+    about: 'About — Al Bait Al Soory, Arjan Dubai',
+    order: 'Order — Al Bait Al Soory, Arjan Dubai',
+    visit: 'Visit Us — Al Bait Al Soory, Arjan Dubai',
+  },
+  ar: {
+    home: 'مطعم البيت السوري | Al Bait Al Soory — أرجان، دبي',
+    menu: 'القائمة — مطعم البيت السوري، أرجان دبي',
+    about: 'من نحن — مطعم البيت السوري، أرجان دبي',
+    order: 'اطلب الآن — مطعم البيت السوري، أرجان دبي',
+    visit: 'زورونا — مطعم البيت السوري، أرجان دبي',
+  },
+};
+
+function routeFromHash() {
+  const hash = window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
+  return ['menu', 'about', 'order', 'visit'].includes(hash) ? hash : 'home';
+}
 
 // Open daily 1:00 PM – 1:00 AM, Asia/Dubai time.
 function useDubaiOpenStatus() {
   const [isOpen, setIsOpen] = useState(false);
-
   useEffect(() => {
     const check = () => {
       const parts = new Intl.DateTimeFormat('en-GB', {
@@ -31,14 +51,12 @@ function useDubaiOpenStatus() {
     const id = window.setInterval(check, 60_000);
     return () => window.clearInterval(id);
   }, []);
-
   return isOpen;
 }
 
-// Reveal sections as they scroll into view.
-function useReveal(lang) {
+function useReveal(deps) {
   useEffect(() => {
-    const elements = document.querySelectorAll('.reveal');
+    const elements = document.querySelectorAll('.reveal:not(.is-visible)');
     if (!('IntersectionObserver' in window)) {
       elements.forEach((el) => el.classList.add('is-visible'));
       return undefined;
@@ -52,94 +70,104 @@ function useReveal(lang) {
           }
         });
       },
-      { threshold: 0.12 },
+      { threshold: 0.08 },
     );
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [lang]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+}
+
+function initialTheme() {
+  try {
+    const saved = window.localStorage.getItem('abas-theme');
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {
+    /* storage unavailable */
+  }
+  // Brand default is the charcoal dark theme.
+  return 'dark';
+}
+
+function initialLang() {
+  try {
+    const saved = window.localStorage.getItem('abas-lang');
+    if (saved === 'en' || saved === 'ar') return saved;
+  } catch {
+    /* storage unavailable */
+  }
+  return 'en';
 }
 
 export default function App() {
-  const [lang, setLang] = useState('en');
-  const [cart, setCart] = useState({});
-  const [cartOpen, setCartOpen] = useState(false);
+  const [lang, setLang] = useState(initialLang);
+  const [theme, setTheme] = useState(initialTheme);
+  const [route, setRoute] = useState(routeFromHash);
   const isOpen = useDubaiOpenStatus();
   const t = strings[lang];
 
-  useReveal(lang);
+  useEffect(() => {
+    const onHashChange = () => {
+      setRoute(routeFromHash());
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.title =
-      lang === 'ar'
-        ? 'مطعم البيت السوري | Al Bait Al Soory — أرجان، دبي'
-        : 'Al Bait Al Soory | مطعم البيت السوري — Arjan, Dubai';
-  }, [lang]);
+    document.title = pageTitles[lang][route];
+    try {
+      window.localStorage.setItem('abas-lang', lang);
+    } catch {
+      /* storage unavailable */
+    }
+  }, [lang, route]);
 
-  const cartCount = useMemo(
-    () => Object.values(cart).reduce((sum, qty) => sum + qty, 0),
-    [cart],
-  );
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#faf3e7' : '#12100d');
+    try {
+      window.localStorage.setItem('abas-theme', theme);
+    } catch {
+      /* storage unavailable */
+    }
+  }, [theme]);
 
-  const addToCart = (id) =>
-    setCart((prev) => ({ ...prev, [id]: (prev[id] ?? 0) + 1 }));
-  const increment = addToCart;
-  const decrement = (id) =>
-    setCart((prev) => {
-      const next = { ...prev };
-      if ((next[id] ?? 0) <= 1) delete next[id];
-      else next[id] -= 1;
-      return next;
-    });
-  const removeItem = (id) =>
-    setCart((prev) => {
-      const next = { ...prev };
-      delete next[id];
-      return next;
-    });
-  const clearCart = () => setCart({});
+  useReveal([lang, route]);
+
+  const pageProps = { t, lang, isOpen };
 
   return (
     <div className="app">
       <Header
         t={t}
-        lang={lang}
+        route={route}
+        theme={theme}
+        onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
         onToggleLang={() => setLang((prev) => (prev === 'en' ? 'ar' : 'en'))}
-        cartCount={cartCount}
-        onOpenCart={() => setCartOpen(true)}
       />
 
-      <main>
-        <Hero t={t} isOpen={isOpen} />
-        <Signature t={t} />
-        <MenuSection t={t} lang={lang} onAdd={addToCart} />
-        <OrderSection t={t} lang={lang} />
-        <VisitSection t={t} isOpen={isOpen} />
+      <main key={route}>
+        {route === 'home' && <Home {...pageProps} />}
+        {route === 'menu' && <Menu {...pageProps} />}
+        {route === 'about' && <About {...pageProps} />}
+        {route === 'order' && <Order {...pageProps} />}
+        {route === 'visit' && <Visit {...pageProps} />}
       </main>
 
       <Footer t={t} lang={lang} />
-
-      <CartDrawer
-        t={t}
-        lang={lang}
-        open={cartOpen}
-        cart={cart}
-        onClose={() => setCartOpen(false)}
-        onIncrement={increment}
-        onDecrement={decrement}
-        onRemove={removeItem}
-        onClear={clearCart}
-      />
 
       <nav className="mobile-bar" aria-label={t.mobileBar.order}>
         <a href={links.phoneHref}>
           <PhoneIcon /> {t.mobileBar.call}
         </a>
-        <button type="button" onClick={() => setCartOpen(true)}>
-          <BasketIcon /> {t.mobileBar.order}
-          {cartCount > 0 && <span className="basket-count">{cartCount}</span>}
-        </button>
+        <a href="#/order" className={route === 'order' ? 'is-active' : ''}>
+          <FlameIcon /> {t.mobileBar.order}
+        </a>
         <a href={links.directions} target="_blank" rel="noreferrer">
           <PinIcon /> {t.mobileBar.directions}
         </a>

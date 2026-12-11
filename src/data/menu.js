@@ -1,4 +1,4 @@
-// Menu data for Al Bait Al Soory (demo).
+// Menu data for Al Bait Al Soory.
 // Prices in AED, taken from the restaurant's Careem (Al Barsha South)
 // listing. Prices may vary by platform and over time.
 
@@ -350,4 +350,3 @@ export const menuItems = [
   },
 ];
 
-export const menuById = Object.fromEntries(menuItems.map((item) => [item.id, item]));
