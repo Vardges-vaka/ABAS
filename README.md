@@ -119,7 +119,7 @@ the site stays noindex until launch.
   site language is Arabic and their English pages otherwise; EatEasy
   links to the Arjan listing.
 - WhatsApp links use the restaurant phone number (wa.me/971508729057).
-- Instagram is linked as @albaitalsoorifst. The Facebook, TikTok,
+- Instagram and TikTok are linked as @albit.alsoory. The Facebook,
   LinkedIn and YouTube footer icons are placeholders: their hrefs are
   `#` in `src/i18n.js` until the real profile URLs are confirmed, then
   only those values need replacing. The PDF menu link is also a `#`

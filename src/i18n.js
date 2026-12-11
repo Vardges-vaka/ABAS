@@ -2,11 +2,10 @@ export const links = {
   phoneDisplay: '050 872 9057',
   phoneHref: 'tel:+971508729057',
   whatsapp: 'https://wa.me/971508729057',
-  instagram: 'https://www.instagram.com/albaitalsoorifst/',
+  instagram: 'https://www.instagram.com/albit.alsoory/',
   // TODO: replace with verified URL when available.
   facebook: '#',
-  // TODO: replace with verified URL when available.
-  tiktok: '#',
+  tiktok: 'https://www.tiktok.com/@albit.alsoory',
   // TODO: replace with verified URL when available.
   linkedin: '#',
   // TODO: replace with verified URL when available.
@@ -179,7 +178,7 @@ export const strings = {
         { q: 'Is there parking nearby?', a: 'Yes, there is parking nearby in Arjan. Use the directions link on the Visit page to plan your arrival.' },
         { q: 'Is the restaurant wheelchair accessible?', a: 'Yes, we have a wheelchair accessible entrance.' },
         { q: 'Why do prices differ between apps?', a: 'Each platform sets its own fees, offers and promotions, so prices may vary by platform. The price you see on the app you choose is the price that applies to that order.' },
-        { q: 'How can I contact you?', a: 'Call or WhatsApp us on 050 872 9057, or follow us on Instagram at @albaitalsoorifst.' },
+        { q: 'How can I contact you?', a: 'Call or WhatsApp us on 050 872 9057, or follow us on Instagram at @albit.alsoory.' },
       ],
     },
     privacyPage: {
@@ -359,7 +358,7 @@ export const strings = {
         { q: 'هل توجد مواقف قريبة؟', a: 'نعم، توجد مواقف قريبة في أرجان. استخدم رابط الاتجاهات في صفحة الزيارة للتخطيط لوصولك.' },
         { q: 'هل المطعم مناسب للكراسي المتحركة؟', a: 'نعم، لدينا مدخل مناسب للكراسي المتحركة.' },
         { q: 'لماذا تختلف الأسعار بين التطبيقات؟', a: 'كل منصة تحدد رسومها وعروضها الخاصة، لذا قد تختلف الأسعار حسب المنصة. والسعر الذي تراه في التطبيق الذي تختاره هو السعر المطبق على ذلك الطلب.' },
-        { q: 'كيف يمكنني التواصل معكم؟', a: 'اتصل بنا أو راسلنا عبر WhatsApp على 050 872 9057، أو تابعنا على Instagram عبر @albaitalsoorifst.' },
+        { q: 'كيف يمكنني التواصل معكم؟', a: 'اتصل بنا أو راسلنا عبر WhatsApp على 050 872 9057، أو تابعنا على Instagram عبر @albit.alsoory.' },
       ],
     },
     privacyPage: {
@@ -539,7 +538,7 @@ export const strings = {
         { q: 'Есть ли парковка рядом?', a: 'Да, рядом в районе Arjan есть парковка. Воспользуйтесь ссылкой на маршрут на странице посещения, чтобы спланировать приезд.' },
         { q: 'Доступен ли ресторан для гостей на инвалидных колясках?', a: 'Да, у нас есть вход, доступный для гостей на инвалидных колясках.' },
         { q: 'Почему цены отличаются в приложениях?', a: 'Каждая платформа устанавливает собственные сборы, акции и предложения, поэтому цены могут отличаться в зависимости от платформы. Цена в выбранном вами приложении и применяется к этому заказу.' },
-        { q: 'Как с вами связаться?', a: 'Позвоните или напишите нам в WhatsApp по номеру 050 872 9057 либо подпишитесь на нас в Instagram: @albaitalsoorifst.' },
+        { q: 'Как с вами связаться?', a: 'Позвоните или напишите нам в WhatsApp по номеру 050 872 9057 либо подпишитесь на нас в Instagram: @albit.alsoory.' },
       ],
     },
     privacyPage: {
@@ -719,7 +718,7 @@ export const strings = {
         { q: 'क्या पास में पार्किंग है?', a: 'हां, अरजन में पास में पार्किंग है। अपने आगमन की योजना बनाने के लिए आएं पृष्ठ पर दिशा निर्देश लिंक का उपयोग करें।' },
         { q: 'क्या रेस्तरां व्हीलचेयर के लिए सुलभ है?', a: 'हां, हमारे पास व्हीलचेयर के लिए सुलभ प्रवेश है।' },
         { q: 'ऐप्स के बीच कीमतें क्यों अलग होती हैं?', a: 'हर प्लेटफ़ॉर्म अपनी फीस, ऑफ़र और प्रचार तय करता है, इसलिए कीमतें प्लेटफ़ॉर्म के अनुसार बदल सकती हैं। आपके चुने हुए ऐप पर दिखने वाली कीमत ही उस ऑर्डर पर लागू होती है।' },
-        { q: 'मैं आपसे संपर्क कैसे कर सकता हूं?', a: 'हमें 050 872 9057 पर कॉल या WhatsApp करें, या Instagram पर @albaitalsoorifst पर हमें फ़ॉलो करें।' },
+        { q: 'मैं आपसे संपर्क कैसे कर सकता हूं?', a: 'हमें 050 872 9057 पर कॉल या WhatsApp करें, या Instagram पर @albit.alsoory पर हमें फ़ॉलो करें।' },
       ],
     },
     privacyPage: {
