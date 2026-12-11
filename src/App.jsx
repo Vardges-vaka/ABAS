@@ -1,63 +1,34 @@
 import { useCallback, useEffect, useState } from 'react';
+import {
+  Link,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from 'react-router-dom';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import OrderModal from './components/OrderModal.jsx';
-import DishDetailModal from './components/DishDetailModal.jsx';
 import Home from './pages/Home.jsx';
 import Menu from './pages/Menu.jsx';
+import Dish from './pages/Dish.jsx';
 import About from './pages/About.jsx';
 import Order from './pages/Order.jsx';
 import Visit from './pages/Visit.jsx';
 import Privacy from './pages/Privacy.jsx';
 import Faq from './pages/Faq.jsx';
+import NotFound from './pages/NotFound.jsx';
 import { PhoneIcon, FlameIcon, PinIcon, WhatsAppIcon } from './components/icons.jsx';
 import { links, strings } from './i18n.js';
-
-const pageTitles = {
-  en: {
-    home: 'Al Bait Al Soory | Syrian Restaurant in Arjan, Dubai',
-    menu: 'Menu | Al Bait Al Soory, Arjan Dubai',
-    about: 'About Us | Al Bait Al Soory, Arjan Dubai',
-    order: 'Order | Al Bait Al Soory, Arjan Dubai',
-    visit: 'Visit Us | Al Bait Al Soory, Arjan Dubai',
-    privacy: 'Privacy Policy | Al Bait Al Soory, Arjan Dubai',
-    faq: 'FAQ | Al Bait Al Soory, Arjan Dubai',
-  },
-  ar: {
-    home: 'مطعم البيت السوري | مطعم سوري في أرجان، دبي',
-    menu: 'القائمة | مطعم البيت السوري، أرجان دبي',
-    about: 'من نحن | مطعم البيت السوري، أرجان دبي',
-    order: 'اطلب الآن | مطعم البيت السوري، أرجان دبي',
-    visit: 'زورونا | مطعم البيت السوري، أرجان دبي',
-    privacy: 'سياسة الخصوصية | مطعم البيت السوري، أرجان دبي',
-    faq: 'الأسئلة الشائعة | مطعم البيت السوري، أرجان دبي',
-  },
-  ru: {
-    home: 'Al Bait Al Soory | Сирийский ресторан в Арджане, Дубай',
-    menu: 'Меню | Al Bait Al Soory, Арджан, Дубай',
-    about: 'О нас | Al Bait Al Soory, Арджан, Дубай',
-    order: 'Заказать | Al Bait Al Soory, Арджан, Дубай',
-    visit: 'Как нас найти | Al Bait Al Soory, Арджан, Дубай',
-    privacy: 'Политика конфиденциальности | Al Bait Al Soory, Арджан, Дубай',
-    faq: 'Частые вопросы | Al Bait Al Soory, Арджан, Дубай',
-  },
-  hi: {
-    home: 'Al Bait Al Soory | अर्जान, दुबई में सीरियाई रेस्टोरेंट',
-    menu: 'मेनू | Al Bait Al Soory, अर्जान दुबई',
-    about: 'हमारे बारे में | Al Bait Al Soory, अर्जान दुबई',
-    order: 'ऑर्डर करें | Al Bait Al Soory, अर्जान दुबई',
-    visit: 'हमसे मिलें | Al Bait Al Soory, अर्जान दुबई',
-    privacy: 'गोपनीयता नीति | Al Bait Al Soory, अर्जान दुबई',
-    faq: 'अक्सर पूछे जाने वाले प्रश्न | Al Bait Al Soory, अर्जान दुबई',
-  },
-};
-
-const routeIds = ['menu', 'about', 'order', 'visit', 'privacy', 'faq'];
-
-function routeFromHash() {
-  const hash = window.location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
-  return routeIds.includes(hash) ? hash : 'home';
-}
+import {
+  LANGS,
+  isLang,
+  langFromPath,
+  pathFor,
+  savedLang,
+  switchLangPath,
+} from './routing.js';
 
 // Open daily 1:00 PM to 1:00 AM, Asia/Dubai time.
 function useDubaiOpenStatus() {
@@ -136,46 +107,53 @@ function initialTheme() {
   return 'dark';
 }
 
-function initialLang() {
-  try {
-    const saved = window.localStorage.getItem('abas-lang');
-    if (['en', 'ar', 'ru', 'hi'].includes(saved)) return saved;
-  } catch {
-    /* storage unavailable */
-  }
-  return 'en';
+// The root path goes to the visitor's saved language. Old hash links
+// such as #/menu land on the equivalent real path.
+function RootRedirect() {
+  const location = useLocation();
+  const lang = savedLang();
+  const legacy = location.hash.replace(/^#\/?/, '').split(/[?]/)[0];
+  const known = ['menu', 'about', 'order', 'visit', 'privacy', 'faq'];
+  const rest = known.includes(legacy) ? legacy : '';
+  return <Navigate to={pathFor(lang, rest)} replace />;
+}
+
+// Header nav id for the current path, so the active link is highlighted.
+// Dish pages count as part of the menu.
+function routeIdFromPath(pathname) {
+  const segments = pathname.split('/').filter(Boolean);
+  if (segments.length < 2 || !isLang(segments[0])) return 'home';
+  return segments[1];
 }
 
 export default function App() {
-  const [lang, setLang] = useState(initialLang);
+  const location = useLocation();
+  const navigate = useNavigate();
   const [theme, setTheme] = useState(initialTheme);
-  const [route, setRoute] = useState(routeFromHash);
   const [selectedDish, setSelectedDish] = useState(null);
-  const [detailDish, setDetailDish] = useState(null);
   const isOpen = useDubaiOpenStatus();
+
+  // The language lives in the URL. Unknown prefixes (404 URLs) fall back
+  // to the saved language for the shell around the 404 page.
+  const lang = langFromPath(location.pathname);
+  const route = routeIdFromPath(location.pathname);
   const t = strings[lang];
 
+  // Scroll to the top and close the order popup on every navigation.
   useEffect(() => {
-    const onHashChange = () => {
-      setRoute(routeFromHash());
-      setSelectedDish(null);
-      setDetailDish(null);
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
-  }, []);
+    setSelectedDish(null);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [location.pathname]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.title = pageTitles[lang][route];
     try {
       window.localStorage.setItem('abas-lang', lang);
     } catch {
       /* storage unavailable */
     }
-  }, [lang, route]);
+  }, [lang]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -188,11 +166,17 @@ export default function App() {
     }
   }, [theme]);
 
-  useReveal([lang, route]);
+  useReveal([lang, location.pathname]);
 
   const closeModal = useCallback(() => setSelectedDish(null), []);
-  const closeDetail = useCallback(() => setDetailDish(null), []);
-  const pageProps = { t, lang, isOpen, onOrder: setSelectedDish, onDetails: setDetailDish };
+  const pageProps = { t, lang, isOpen, onOrder: setSelectedDish };
+
+  // Switching language keeps the visitor on the same page, dish included.
+  const onLangChange = (newLang) => {
+    if (newLang !== lang) {
+      navigate(switchLangPath(location.pathname, newLang));
+    }
+  };
 
   return (
     <div className="app">
@@ -202,17 +186,27 @@ export default function App() {
         route={route}
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
-        onLangChange={setLang}
+        onLangChange={onLangChange}
       />
 
-      <main key={route}>
-        {route === 'home' && <Home {...pageProps} />}
-        {route === 'menu' && <Menu {...pageProps} />}
-        {route === 'about' && <About {...pageProps} />}
-        {route === 'order' && <Order {...pageProps} />}
-        {route === 'visit' && <Visit {...pageProps} />}
-        {route === 'privacy' && <Privacy {...pageProps} />}
-        {route === 'faq' && <Faq {...pageProps} />}
+      <main key={location.pathname}>
+        <Routes>
+          <Route path="/" element={<RootRedirect />} />
+          {LANGS.map((code) => (
+            <Route key={code} path={`/${code}`}>
+              <Route index element={<Home {...pageProps} />} />
+              <Route path="menu" element={<Menu {...pageProps} />} />
+              <Route path="menu/:dishId" element={<Dish {...pageProps} />} />
+              <Route path="about" element={<About {...pageProps} />} />
+              <Route path="order" element={<Order {...pageProps} />} />
+              <Route path="visit" element={<Visit {...pageProps} />} />
+              <Route path="privacy" element={<Privacy {...pageProps} />} />
+              <Route path="faq" element={<Faq {...pageProps} />} />
+              <Route path="*" element={<NotFound t={t} lang={lang} />} />
+            </Route>
+          ))}
+          <Route path="*" element={<NotFound t={t} lang={lang} />} />
+        </Routes>
       </main>
 
       <Footer t={t} lang={lang} />
@@ -232,9 +226,12 @@ export default function App() {
         <a href={links.phoneHref}>
           <PhoneIcon /> {t.mobileBar.call}
         </a>
-        <a href="#/order" className={route === 'order' ? 'is-active' : ''}>
+        <Link
+          to={pathFor(lang, 'order')}
+          className={route === 'order' ? 'is-active' : ''}
+        >
           <FlameIcon /> {t.mobileBar.order}
-        </a>
+        </Link>
         <a href={links.directions} target="_blank" rel="noreferrer">
           <PinIcon /> {t.mobileBar.directions}
         </a>
@@ -242,10 +239,6 @@ export default function App() {
 
       {selectedDish && (
         <OrderModal item={selectedDish} t={t} lang={lang} onClose={closeModal} />
-      )}
-
-      {detailDish && (
-        <DishDetailModal item={detailDish} t={t} lang={lang} onClose={closeDetail} />
       )}
     </div>
   );

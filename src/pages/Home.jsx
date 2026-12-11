@@ -1,4 +1,7 @@
+import { Link } from 'react-router-dom';
 import SafeImage from '../components/SafeImage.jsx';
+import { pathFor } from '../routing.js';
+import { usePageMeta } from '../seo.js';
 import DishCard from '../components/DishCard.jsx';
 import { OrderOptions } from '../components/AggregatorLogo.jsx';
 import {
@@ -12,7 +15,8 @@ import { menuItems } from '../data/menu.js';
 import { dishImages, siteImages } from '../data/images.js';
 import { links } from '../i18n.js';
 
-export default function Home({ t, lang, isOpen, onOrder, onDetails }) {
+export default function Home({ t, lang, isOpen, onOrder }) {
+  usePageMeta(t.titles.home, t.home.heroSub);
   const signature = menuItems.filter((i) => i.tag === 'signature');
   const extra = menuItems.find((i) => i.id === 'arayes-plate');
   const featured = [...signature, extra].filter(Boolean);
@@ -37,12 +41,12 @@ export default function Home({ t, lang, isOpen, onOrder, onDetails }) {
           </h1>
           <p className="hero-sub">{t.home.heroSub}</p>
           <div className="hero-ctas">
-            <a className="btn btn-primary" href="#/order">
+            <Link className="btn btn-primary" to={pathFor(lang, 'order')}>
               {t.common.orderCta} <ArrowIcon />
-            </a>
-            <a className="btn btn-ghost-light" href="#/menu">
+            </Link>
+            <Link className="btn btn-ghost-light" to={pathFor(lang, 'menu')}>
               {t.common.menuCta}
-            </a>
+            </Link>
           </div>
           <div className="hero-meta">
             <span className={`status-pill ${isOpen ? 'is-open' : 'is-closed'}`}>
@@ -78,14 +82,14 @@ export default function Home({ t, lang, isOpen, onOrder, onDetails }) {
           <p className="eyebrow">{t.home.signatureEyebrow}</p>
           <div className="section-head">
             <h2>{t.home.signatureTitle}</h2>
-            <a className="text-link" href="#/menu">
+            <Link className="text-link" to={pathFor(lang, 'menu')}>
               {t.common.menuCta} <ArrowIcon />
-            </a>
+            </Link>
           </div>
           <p className="section-sub">{t.home.signatureSub}</p>
           <div className="dish-grid">
             {featured.map((item) => (
-              <DishCard key={item.id} item={item} lang={lang} t={t} onOrder={onOrder} onDetails={onDetails} />
+              <DishCard key={item.id} item={item} lang={lang} t={t} onOrder={onOrder} />
             ))}
           </div>
         </div>
@@ -124,9 +128,9 @@ export default function Home({ t, lang, isOpen, onOrder, onDetails }) {
                 </div>
               ))}
             </div>
-            <a className="btn btn-secondary" href="#/about">
+            <Link className="btn btn-secondary" to={pathFor(lang, 'about')}>
               {t.common.aboutCta} <ArrowIcon />
-            </a>
+            </Link>
           </div>
         </div>
       </section>
@@ -173,9 +177,9 @@ export default function Home({ t, lang, isOpen, onOrder, onDetails }) {
               <h2>{t.home.visitTitle}</h2>
               <p>{t.home.visitBody}</p>
               <div className="visit-teaser-ctas">
-                <a className="btn btn-primary" href="#/visit">
+                <Link className="btn btn-primary" to={pathFor(lang, 'visit')}>
                   {t.common.visitCta} <ArrowIcon />
-                </a>
+                </Link>
                 <a
                   className="btn btn-secondary"
                   href={links.directions}

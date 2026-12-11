@@ -1,4 +1,7 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { pathFor } from '../routing.js';
+import { usePageMeta } from '../seo.js';
 import PageHero from '../components/PageHero.jsx';
 import DishCard from '../components/DishCard.jsx';
 import { ArrowIcon, ChevronDownIcon, DownloadIcon, SearchIcon } from '../components/icons.jsx';
@@ -28,7 +31,8 @@ function matchesQuery(item, query) {
   return normalize(haystack).includes(query);
 }
 
-export default function Menu({ t, lang, onOrder, onDetails }) {
+export default function Menu({ t, lang, onOrder }) {
+  usePageMeta(t.titles.menu, t.menuPage.sub);
   const [active, setActive] = useState('all');
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState('featured');
@@ -155,7 +159,6 @@ export default function Menu({ t, lang, onOrder, onDetails }) {
                       lang={lang}
                       t={t}
                       onOrder={onOrder}
-                      onDetails={onDetails}
                     />
                   ))}
                 </div>
@@ -173,9 +176,9 @@ export default function Menu({ t, lang, onOrder, onDetails }) {
 
           <p className="photo-note">{t.menuPage.photoNote}</p>
           <div className="center-cta">
-            <a className="btn btn-primary" href="#/order">
+            <Link className="btn btn-primary" to={pathFor(lang, 'order')}>
               {t.common.orderCta} <ArrowIcon />
-            </a>
+            </Link>
           </div>
         </div>
       </section>

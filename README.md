@@ -2,7 +2,7 @@
 
 Four language (English, Arabic, Russian and Hindi) multi-page website for
 **Al Bait Al Soory** (مطعم البيت السوري), a Syrian family restaurant in
-Arjan, Al Barsha South, Dubai. Built with React + Vite, no router or UI
+Arjan, Al Barsha South, Dubai. Built with React + Vite and react-router-dom, no UI
 dependencies. Arabic switches the whole layout to RTL; the other three
 languages are LTR.
 
@@ -15,33 +15,42 @@ npm run build    # production build into dist/
 npm run preview  # preview the production build
 ```
 
-## Pages (hash routing)
+## Pages (language-prefixed routing)
 
-Hash-based routing, so it works on any static host and from a file preview,
-with working browser back/forward and a localized document title per page:
+Real paths with react-router-dom (BrowserRouter). The language is the
+first part of every URL: `/en`, `/ar`, `/ru`, `/hi`. The root path `/`
+redirects to the saved language, otherwise `/en`. Switching language
+keeps the same page, dish pages included. Unknown URLs show a friendly
+404 page in the current language. `vercel.json` rewrites every path to
+`index.html` so direct links and refreshes work on Vercel. Each page
+sets its document title and meta description in the current language;
+the site stays noindex until launch.
 
-- `#/` Home: hero with badge pill and live open-now status, stats strip,
-  signature dishes with Order buttons, story split with photo collage,
-  reviews card, order section with aggregator logo buttons plus Call and
-  WhatsApp, visit teaser with photo
-- `#/menu` Full menu grouped into category sections (Charcoal Grills,
-  Sandwiches, Salads, Cold Appetizers, Hot Appetizers, Family Combos,
-  Sweets, Fresh Juices) with headings and counts, search across all four
-  languages including ingredients, category filter chips, sort by
-  featured, price or name, result count, clear filters, an empty state
-  and a Download PDF menu button; every dish has Details and Order
-  buttons
-- `#/about` Restaurant story with photo collage, values cards, counters
-  concept chips, gallery grid with hover zoom and caption overlays, and a
-  closing order strip with aggregator logos
-- `#/order` Call card and WhatsApp card, plus one card per aggregator
-  (Careem, Talabat, EatEasy) showing its logo badge, a short description
-  and an order button with the logo
-- `#/visit` Map, address, hours with live open-now status (Asia/Dubai),
-  phone, directions, wheelchair-accessible entrance note, and an order
-  section with the aggregator logo buttons
-- `#/privacy` Privacy policy prose with an updated line and ten sections
-- `#/faq` Frequently asked questions in an accessible accordion
+- `/<lang>` Home: hero with badge pill and live open-now status, stats
+  strip, signature dishes with Order buttons, story split with photo
+  collage, reviews card, order section with aggregator logo buttons
+  plus Call and WhatsApp, visit teaser with photo
+- `/<lang>/menu` Full menu grouped into category sections with headings
+  and counts, search across all four languages including ingredients,
+  category filter chips, sort by featured, price or name, result count,
+  clear filters, an empty state and a Download PDF menu button; every
+  dish card links to its dish page and has an Order button
+- `/<lang>/menu/<dish-id>` A page for every dish: large photo, name,
+  price or price by size, description, ingredients, allergens,
+  nutrition (TBC), Signature tag where present, order options, a back
+  to menu link and other dishes from the same category
+- `/<lang>/about` Restaurant story with photo collage, values cards,
+  counters concept chips, gallery grid with hover zoom and caption
+  overlays, and a closing order strip with aggregator logos
+- `/<lang>/order` Call card and WhatsApp card, plus one card per
+  aggregator (Careem, Talabat, EatEasy) showing its logo badge, a short
+  description and an order button with the logo
+- `/<lang>/visit` Map, address, hours with live open-now status
+  (Asia/Dubai), phone, directions, wheelchair-accessible entrance
+  note, and an order section with the aggregator logo buttons
+- `/<lang>/privacy` Privacy policy prose with an updated line and ten
+  sections
+- `/<lang>/faq` Frequently asked questions in an accessible accordion
 
 ## Features
 
@@ -60,12 +69,11 @@ with working browser back/forward and a localized document title per page:
   time, combined with category chips and sorting, with a live result
   count. Dishes are grouped under category headings, and empty sections
   hide while searching.
-- **Dish details**: tapping a dish photo, its name or the Details button
-  opens a dialog with the photo, description, price, a nutrition grid
-  (calories, protein, fat, carbs), the ingredient list, allergen chips
-  and the order options. Nutrition, ingredient and allergen data is
-  placeholder data for now, clearly marked in `src/data/menu.js`, ready
-  to replace with the exact menu details when provided.
+- **Dish pages**: tapping a dish photo, its name or the Details button
+  opens the dish page at `/<lang>/menu/<dish-id>` with the photo,
+  description, price, a nutrition grid (calories, protein, fat, carbs,
+  currently TBC), the ingredient list, allergen chips, the order
+  options and other dishes from the same category.
 - **Download PDF menu**: the Menu page and footer link to a PDF menu.
   The href is a `#` placeholder in `src/i18n.js` until the real PDF file
   is provided.
@@ -166,6 +174,8 @@ photography when originals are available. Source pages:
 ```
 src/
   App.jsx            routing, theme, language, open-now status, modals
+  routing.js         language-prefixed path helpers
+  seo.js             per-page title and meta description hook
   i18n.js            EN/AR/RU/HI strings + external links
   styles.css         both themes via CSS variables
   data/menu.js       categories, dishes, AED prices, placeholder
@@ -173,6 +183,7 @@ src/
   data/images.js     photo URLs + source-page credits
   components/        Header, Footer, DishCard, SafeImage, PageHero,
                      AggregatorLogo (with OrderOptions), OrderModal,
-                     DishDetailModal, LanguageDropdown, BrandLogo, icons
-  pages/             Home, Menu, About, Order, Visit, Privacy, Faq
+                     LanguageDropdown, BrandLogo, icons
+  pages/             Home, Menu, Dish, About, Order, Visit, Privacy,
+                     Faq, NotFound
 ```

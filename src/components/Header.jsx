@@ -1,14 +1,18 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { pathFor } from '../routing.js';
 import { SunIcon, MoonIcon, MenuIcon, CloseIcon } from './icons.jsx';
 import BrandLogo from './BrandLogo.jsx';
 import LanguageDropdown from './LanguageDropdown.jsx';
 
+// Nav pages. The path is the part after the language prefix, so the
+// menu link is /en/menu in English and /ar/menu in Arabic.
 export const routes = [
-  { id: 'home', hash: '#/' },
-  { id: 'menu', hash: '#/menu' },
-  { id: 'about', hash: '#/about' },
-  { id: 'order', hash: '#/order' },
-  { id: 'visit', hash: '#/visit' },
+  { id: 'home', path: '' },
+  { id: 'menu', path: 'menu' },
+  { id: 'about', path: 'about' },
+  { id: 'order', path: 'order' },
+  { id: 'visit', path: 'visit' },
 ];
 
 export default function Header({ t, lang, route, theme, onToggleTheme, onLangChange }) {
@@ -26,25 +30,25 @@ export default function Header({ t, lang, route, theme, onToggleTheme, onLangCha
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <a className="brand" href="#/" aria-label={t.brand}>
+        <Link className="brand" to={pathFor(lang)} aria-label={t.brand}>
           <BrandLogo size={46} />
           <span className="brand-text">
             <span className="brand-name">{t.brand}</span>
             <span className="brand-tag">{t.tagline}</span>
           </span>
-        </a>
+        </Link>
 
         <nav className={`main-nav ${open ? 'is-open' : ''}`} aria-label="Primary">
           {routes.map((r) => (
-            <a
+            <Link
               key={r.id}
-              href={r.hash}
+              to={pathFor(lang, r.path)}
               className={route === r.id ? 'is-active' : ''}
               aria-current={route === r.id ? 'page' : undefined}
               onClick={() => setOpen(false)}
             >
               {t.nav[r.id]}
-            </a>
+            </Link>
           ))}
         </nav>
 

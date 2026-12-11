@@ -1532,3 +1532,43 @@ html[dir='rtl'] .hero-vignette {
   .lang-dropdown-panel { min-width: 12rem; }
   .menu-toolbar-meta { justify-content: flex-start; }
 }
+
+/* ---------- Dish page ---------- */
+.dish-page { padding-top: clamp(1.6rem, 4vw, 2.6rem); }
+.dish-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1.4rem;
+  font-weight: 700;
+}
+.dish-back-link .arrow-icon { transform: scaleX(-1); }
+html[dir='rtl'] .dish-back-link .arrow-icon { transform: none; }
+.dish-page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(1.6rem, 4vw, 3rem);
+  align-items: start;
+}
+.dish-page-photo {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
+}
+.dish-page-head h1 { font-size: clamp(2rem, 4.6vw, 3.1rem); margin: 0; }
+.dish-page-price { font-size: 1.35rem; }
+.dish-page-body .dish-tag { margin-top: 0.7rem; }
+.dish-page-desc { margin-top: 0.9rem; }
+.dish-page-order .order-options { margin-top: 1rem; grid-template-columns: 1fr 1fr; }
+.dish-page-order .order-option-whatsapp { grid-column: span 2; }
+.dish-more { margin-top: clamp(2.6rem, 6vw, 4rem); }
+
+@media (max-width: 860px) {
+  .dish-page-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .dish-page-order .order-options { grid-template-columns: 1fr; }
+  .dish-page-order .order-option-whatsapp { grid-column: span 1; }
+}

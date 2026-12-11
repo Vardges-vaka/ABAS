@@ -1,29 +1,31 @@
+import { Link } from 'react-router-dom';
 import SafeImage from './SafeImage.jsx';
 import { FlameIcon } from './icons.jsx';
 import { dishImages } from '../data/images.js';
+import { pathFor } from '../routing.js';
 
-export default function DishCard({ item, lang, t, onOrder, onDetails }) {
+// Dish card. The photo, name and Details button link to the dish page
+// at /<lang>/menu/<dish-id>. The Order button opens the order popup
+// without navigating.
+export default function DishCard({ item, lang, t, onOrder }) {
   const copy = item[lang];
   const image = dishImages[item.id];
-  const openDetails = () => {
-    if (onDetails) onDetails(item);
-  };
+  const dishPath = pathFor(lang, `menu/${item.id}`);
   return (
     <article className="dish-card reveal">
-      <button
-        type="button"
+      <Link
         className="dish-photo-btn"
-        onClick={openDetails}
+        to={dishPath}
         aria-label={`${t.detail.details}: ${copy.name}`}
       >
         <SafeImage src={image?.src} alt={copy.name} className="dish-photo" />
-      </button>
+      </Link>
       <div className="dish-body">
         <div className="dish-head">
           <h3>
-            <button type="button" className="dish-name-btn" onClick={openDetails}>
+            <Link className="dish-name-btn" to={dishPath}>
               {copy.name}
-            </button>
+            </Link>
           </h3>
           <span className="dish-price">
             {item.price != null ? `${t.common.currency} ${item.price}` : t.common.priceBySize}
@@ -36,14 +38,13 @@ export default function DishCard({ item, lang, t, onOrder, onDetails }) {
         )}
         <p>{copy.desc}</p>
         <div className="dish-actions">
-          <button
-            type="button"
+          <Link
             className="btn btn-outline dish-details-btn"
-            onClick={openDetails}
+            to={dishPath}
             aria-label={`${t.detail.details}: ${copy.name}`}
           >
             {t.detail.details}
-          </button>
+          </Link>
           <button
             type="button"
             className="btn btn-primary dish-order-btn"

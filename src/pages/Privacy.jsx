@@ -1,6 +1,8 @@
 import PageHero from '../components/PageHero.jsx';
+import { usePageMeta } from '../seo.js';
 
 export default function Privacy({ t }) {
+  usePageMeta(t.titles.privacy, t.privacyPage.sub);
   return (
     <>
       <PageHero

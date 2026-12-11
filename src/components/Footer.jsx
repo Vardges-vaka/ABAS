@@ -9,7 +9,9 @@ import {
   WhatsAppIcon,
   DownloadIcon,
 } from './icons.jsx';
+import { Link } from 'react-router-dom';
 import BrandLogo from './BrandLogo.jsx';
+import { pathFor } from '../routing.js';
 import AggregatorLogo from './AggregatorLogo.jsx';
 import { routes } from './Header.jsx';
 import { aggregators, aggregatorHref, links } from '../i18n.js';
@@ -28,13 +30,13 @@ export default function Footer({ t, lang }) {
     <footer className="site-footer">
       <div className="container footer-grid">
         <div className="footer-brand">
-          <a className="brand" href="#/" aria-label={t.brand}>
+          <Link className="brand" to={pathFor(lang)} aria-label={t.brand}>
             <BrandLogo size={48} />
             <span className="brand-text">
               <span className="brand-name">{t.brand}</span>
               <span className="brand-tag">{t.brandAr}</span>
             </span>
-          </a>
+          </Link>
           <p>{t.footer.blurb}</p>
           <h3 className="footer-follow">{t.common.followUs}</h3>
           <div className="footer-socials">
@@ -57,9 +59,9 @@ export default function Footer({ t, lang }) {
         <nav className="footer-col" aria-label={t.footer.explore}>
           <h3>{t.footer.explore}</h3>
           {routes.map((r) => (
-            <a key={r.id} href={r.hash}>
+            <Link key={r.id} to={pathFor(lang, r.path)}>
               {t.nav[r.id]}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -92,8 +94,8 @@ export default function Footer({ t, lang }) {
 
         <nav className="footer-col" aria-label={t.footer.legalTitle}>
           <h3>{t.footer.legalTitle}</h3>
-          <a href="#/privacy">{t.nav.privacy}</a>
-          <a href="#/faq">{t.nav.faq}</a>
+          <Link to={pathFor(lang, 'privacy')}>{t.nav.privacy}</Link>
+          <Link to={pathFor(lang, 'faq')}>{t.nav.faq}</Link>
           {/* TODO: point to the real PDF menu file when provided. */}
           <a href={links.pdfMenu}>
             <DownloadIcon size={15} /> {t.detail.downloadPdf}

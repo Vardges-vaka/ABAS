@@ -1,9 +1,11 @@
 import PageHero from '../components/PageHero.jsx';
+import { usePageMeta } from '../seo.js';
 import { OrderOptions } from '../components/AggregatorLogo.jsx';
 import { PinIcon, ClockIcon, PhoneIcon, CheckIcon, ExternalIcon } from '../components/icons.jsx';
 import { links } from '../i18n.js';
 
 export default function Visit({ t, lang, isOpen }) {
+  usePageMeta(t.titles.visit, `${t.visitPage.address}. ${t.visitPage.hours}.`);
   return (
     <>
       <PageHero eyebrow={t.visitPage.eyebrow} title={t.visitPage.title} />

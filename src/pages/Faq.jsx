@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import PageHero from '../components/PageHero.jsx';
+import { usePageMeta } from '../seo.js';
 import { ChevronDownIcon } from '../components/icons.jsx';
 
 export default function Faq({ t }) {
+  usePageMeta(t.titles.faq, t.faqPage.sub);
   const [openIndex, setOpenIndex] = useState(0);
 
   return (

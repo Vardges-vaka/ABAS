@@ -1,10 +1,14 @@
+import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero.jsx';
+import { pathFor } from '../routing.js';
+import { usePageMeta } from '../seo.js';
 import SafeImage from '../components/SafeImage.jsx';
 import { OrderOptions } from '../components/AggregatorLogo.jsx';
 import { FlameIcon, StarIcon, ArrowIcon } from '../components/icons.jsx';
 import { siteImages, dishImages } from '../data/images.js';
 
 export default function About({ t, lang }) {
+  usePageMeta(t.titles.about, t.aboutPage.intro);
   const gallery = [
     { image: siteImages.grillSmoke, alt: t.aboutPage.galleryAlts.grill },
     { image: siteImages.shawarma, alt: t.aboutPage.galleryAlts.shawarma },
@@ -26,9 +30,9 @@ export default function About({ t, lang }) {
             <p className="rating-line">
               <StarIcon /> {t.common.rating}
             </p>
-            <a className="btn btn-primary" href="#/menu">
+            <Link className="btn btn-primary" to={pathFor(lang, 'menu')}>
               {t.common.menuCta} <ArrowIcon />
-            </a>
+            </Link>
           </div>
           <div className="collage reveal">
             <SafeImage

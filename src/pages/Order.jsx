@@ -1,4 +1,5 @@
 import PageHero from '../components/PageHero.jsx';
+import { usePageMeta } from '../seo.js';
 import SafeImage from '../components/SafeImage.jsx';
 import AggregatorLogo from '../components/AggregatorLogo.jsx';
 import { PhoneIcon, ExternalIcon, ClockIcon, WhatsAppIcon } from '../components/icons.jsx';
@@ -6,6 +7,7 @@ import { aggregators, aggregatorHref, links } from '../i18n.js';
 import { siteImages } from '../data/images.js';
 
 export default function Order({ t, lang, isOpen }) {
+  usePageMeta(t.titles.order, t.orderPage.sub);
   const bodies = {
     careem: t.orderPage.careemBody,
     talabat: t.orderPage.talabatBody,
